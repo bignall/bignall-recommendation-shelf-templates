@@ -1,0 +1,50 @@
+{
+	"name": "arbe/where-to-buy-templates",
+	"description": "Ready-made Etch and block theme templates for the Where to Buy plugin.",
+	"type": "wordpress-plugin",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=8.1",
+		"bignall/wp-foundation": "^0.1.3"
+	},
+	"require-dev": {
+		"brianhenryie/strauss": "^0.19",
+		"phpunit/phpunit": "^10.5"
+	},
+	"autoload": {
+		"psr-4": {
+			"WhereToBuyTemplates\\": "src/"
+		}
+	},
+	"extra": {
+		"strauss": {
+			"target_directory": "vendor-prefixed",
+			"namespace_prefix": "WhereToBuyTemplates\\Vendor\\",
+			"classmap_prefix": "WhereToBuyTemplates_Vendor_",
+			"packages": [
+				"bignall/wp-foundation"
+			],
+			"delete_vendor_packages": true
+		}
+	},
+	"scripts": {
+		"prefix-namespaces": [
+			"strauss",
+			"@composer dump-autoload"
+		],
+		"post-install-cmd": [
+			"@prefix-namespaces"
+		],
+		"post-update-cmd": [
+			"@prefix-namespaces"
+		],
+		"test": "phpunit"
+	},
+	"config": {
+		"platform": {
+			"php": "8.1.0"
+		},
+		"platform-check": false,
+		"sort-packages": true
+	}
+}

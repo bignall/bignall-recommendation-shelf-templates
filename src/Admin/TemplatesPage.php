@@ -1,0 +1,201 @@
+<?php
+/**
+ * Where to Buy → Templates: pick a layout and install it into Etch, choose the header and footer,
+ * and put back what was there before.
+ *
+ * @package WhereToBuyTemplates
+ */
+
+declare(strict_types=1);
+
+namespace WhereToBuyTemplates\Admin;
+
+use WhereToBuyTemplates\App;
+use WhereToBuyTemplates\Etch\Etch;
+use WhereToBuyTemplates\Etch\Installer;
+use WhereToBuyTemplates\Layouts\Registry;
+use WhereToBuyTemplates\Settings;
+
+final class TemplatesPage {
+
+	public const SLUG = 'wtb-templates';
+	private const CAP = 'edit_theme_options';
+
+	public static function init(): void {
+		add_action( 'admin_menu', array( self::class, 'menu' ), 20 );
+		add_action( 'admin_post_wtbt_install', array( self::class, 'handleInstall' ) );
+		add_action( 'admin_post_wtbt_restore', array( self::class, 'handleRestore' ) );
+		add_action( 'admin_post_wtbt_settings', array( self::class, 'handleSettings' ) );
+		add_filter( 'plugin_action_links_' . App::plugin()->basename(), array( self::class, 'pluginLinks' ) );
+	}
+
+	public static function url(): string {
+		return admin_url( 'edit.php?post_type=wtb_item&page=' . self::SLUG );
+	}
+
+	public static function menu(): void {
+		add_submenu_page( 'edit.php?post_type=wtb_item', __( 'Where to Buy: Templates', 'where-to-buy-templates' ), __( 'Templates', 'where-to-buy-templates' ), self::CAP, self::SLUG, array( self::class, 'render' ) );
+	}
+
+	/**
+	 * @param array<string, string> $links Action links.
+	 * @return array<string, string>
+	 */
+	public static function pluginLinks( array $links ): array {
+		array_unshift( $links, '<a href="' . esc_url( self::url() ) . '">' . esc_html__( 'Templates', 'where-to-buy-templates' ) . '</a>' );
+		return $links;
+	}
+
+	public static function render(): void {
+		$names = array(
+			'single-wtb_item'  => __( 'Item page', 'where-to-buy-templates' ),
+			'archive-wtb_item' => __( 'List page (and category pages)', 'where-to-buy-templates' ),
+		);
+		?>
+		<div class="wrap">
+			<h1><?php esc_html_e( 'Where to Buy: Templates', 'where-to-buy-templates' ); ?></h1>
+			<?php App::plugin()->notices()->print(); ?>
+
+			<?php if ( ! Etch::active() ) : ?>
+				<div class="notice notice-warning inline"><p><?php esc_html_e( 'Etch isn’t active on this site. These layouts are built for Etch; install and activate Etch to use them.', 'where-to-buy-templates' ); ?></p></div>
+				<?php
+				echo '</div>';
+				return;
+			endif;
+			$components = Etch::components();
+			?>
+
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="wtbt_install" />
+				<?php wp_nonce_field( 'wtbt_install' ); ?>
+				<h2><?php esc_html_e( 'Layout', 'where-to-buy-templates' ); ?></h2>
+				<fieldset>
+					<?php foreach ( Registry::all() as $id => $layout ) : ?>
+						<p>
+							<label>
+								<input type="radio" name="layout" value="<?php echo esc_attr( $id ); ?>" <?php checked( 'grid', $id ); ?> />
+								<strong><?php echo esc_html( $layout->label() ); ?></strong>
+							</label><br />
+							<span class="description"><?php echo esc_html( $layout->description() ); ?></span>
+						</p>
+					<?php endforeach; ?>
+				</fieldset>
+
+				<h2><?php esc_html_e( 'Templates', 'where-to-buy-templates' ); ?></h2>
+				<table class="widefat striped" style="max-width:48rem">
+					<tbody>
+					<?php foreach ( $names as $slug => $name ) : ?>
+						<?php $existing = Installer::find( $slug ); ?>
+						<tr>
+							<td><label><input type="checkbox" name="templates[]" value="<?php echo esc_attr( $slug ); ?>" checked /> <strong><?php echo esc_html( $name ); ?></strong></label></td>
+							<td>
+								<?php
+								echo esc_html(
+									$existing
+										? __( 'Your site has this template. Installing replaces it; you can put it back.', 'where-to-buy-templates' )
+										: __( 'Not set up yet.', 'where-to-buy-templates' )
+								);
+								?>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+					</tbody>
+				</table>
+				<p class="description"><?php esc_html_e( 'Installing adds the layout’s styles to Etch (classes starting wtb-) and saves the templates, ready to edit in Etch. Colours, fonts and spacing follow your Automatic.css settings.', 'where-to-buy-templates' ); ?></p>
+				<?php submit_button( __( 'Install templates', 'where-to-buy-templates' ) ); ?>
+			</form>
+
+			<?php
+			$restorable = array_filter( array_keys( $names ), array( Installer::class, 'hasBackup' ) );
+			if ( $restorable ) :
+				?>
+				<h2><?php esc_html_e( 'Undo', 'where-to-buy-templates' ); ?></h2>
+				<?php foreach ( $restorable as $slug ) : ?>
+					<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="display:inline-block;margin-inline-end:1rem">
+						<input type="hidden" name="action" value="wtbt_restore" />
+						<input type="hidden" name="template" value="<?php echo esc_attr( $slug ); ?>" />
+						<?php wp_nonce_field( 'wtbt_restore' ); ?>
+						<?php
+						/* translators: %s: template name */
+						submit_button( sprintf( __( 'Put back the previous %s', 'where-to-buy-templates' ), strtolower( $names[ $slug ] ) ), 'secondary', 'submit', false );
+						?>
+					</form>
+				<?php endforeach; ?>
+			<?php endif; ?>
+
+			<h2><?php esc_html_e( 'Header and footer', 'where-to-buy-templates' ); ?></h2>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="wtbt_settings" />
+				<?php wp_nonce_field( 'wtbt_settings' ); ?>
+				<table class="form-table">
+					<?php foreach ( array( 'header' => __( 'Header', 'where-to-buy-templates' ), 'footer' => __( 'Footer', 'where-to-buy-templates' ) ) as $key => $label ) : ?>
+						<tr>
+							<th><label for="wtbt_<?php echo esc_attr( $key ); ?>"><?php echo esc_html( $label ); ?></label></th>
+							<td>
+								<select id="wtbt_<?php echo esc_attr( $key ); ?>" name="<?php echo esc_attr( $key ); ?>">
+									<option value="0"><?php esc_html_e( 'None', 'where-to-buy-templates' ); ?></option>
+									<?php foreach ( $components as $c ) : ?>
+										<option value="<?php echo esc_attr( (string) $c['id'] ); ?>" <?php selected( (int) Settings::get( $key ), $c['id'] ); ?>><?php echo esc_html( $c['name'] ); ?></option>
+									<?php endforeach; ?>
+								</select>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				</table>
+				<p class="description"><?php esc_html_e( 'The Etch components placed above and below the templates. Takes effect the next time you install.', 'where-to-buy-templates' ); ?></p>
+				<?php submit_button( __( 'Save', 'where-to-buy-templates' ), 'secondary' ); ?>
+			</form>
+		</div>
+		<?php
+	}
+
+	public static function handleInstall(): void {
+		self::guard( 'wtbt_install' );
+		$layout = Registry::get( sanitize_key( (string) wp_unslash( $_POST['layout'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in guard().
+		$slugs  = array_map( 'sanitize_key', (array) wp_unslash( $_POST['templates'] ?? array() ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$notes  = App::plugin()->notices();
+		if ( ! $layout || ! $slugs ) {
+			$notes->flash( 'error', __( 'Choose a layout and at least one template.', 'where-to-buy-templates' ) );
+		} else {
+			try {
+				Installer::install( $layout, $slugs );
+				/* translators: %s: layout name */
+				$notes->flash( 'success', sprintf( __( 'Installed the %s layout. Open the templates in Etch to make them your own.', 'where-to-buy-templates' ), $layout->label() ) );
+			} catch ( \Throwable $e ) {
+				/* translators: %s: error message */
+				$notes->flash( 'error', sprintf( __( 'The templates could not be installed: %s', 'where-to-buy-templates' ), $e->getMessage() ) );
+			}
+		}
+		wp_safe_redirect( self::url() );
+		exit;
+	}
+
+	public static function handleRestore(): void {
+		self::guard( 'wtbt_restore' );
+		$slug = sanitize_key( (string) wp_unslash( $_POST['template'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$ok   = in_array( $slug, array_keys( Installer::TEMPLATES ), true ) && Installer::restore( $slug );
+		App::plugin()->notices()->flash( $ok ? 'success' : 'error', $ok ? __( 'Put back the previous template.', 'where-to-buy-templates' ) : __( 'There was nothing to put back.', 'where-to-buy-templates' ) );
+		wp_safe_redirect( self::url() );
+		exit;
+	}
+
+	public static function handleSettings(): void {
+		self::guard( 'wtbt_settings' );
+		Settings::save(
+			array(
+				'header' => absint( $_POST['header'] ?? 0 ), // phpcs:ignore WordPress.Security.NonceVerification.Missing
+				'footer' => absint( $_POST['footer'] ?? 0 ), // phpcs:ignore WordPress.Security.NonceVerification.Missing
+			)
+		);
+		App::plugin()->notices()->flash( 'success', __( 'Saved.', 'where-to-buy-templates' ) );
+		wp_safe_redirect( self::url() );
+		exit;
+	}
+
+	private static function guard( string $action ): void {
+		if ( ! current_user_can( self::CAP ) ) {
+			wp_die( esc_html__( 'You are not allowed to change templates.', 'where-to-buy-templates' ), 403 );
+		}
+		check_admin_referer( $action );
+	}
+}

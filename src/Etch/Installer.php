@@ -1,0 +1,185 @@
+<?php
+/**
+ * Puts a layout's templates and styles into the site's Etch.
+ *
+ * Templates are saved as the theme's own single-wtb_item / archive-wtb_item templates, which is
+ * where Etch keeps the templates it edits. A template the site already has is backed up first
+ * (and WordPress keeps a revision), so it can be put back.
+ *
+ * @package WhereToBuyTemplates
+ */
+
+declare(strict_types=1);
+
+namespace WhereToBuyTemplates\Etch;
+
+use WhereToBuyTemplates\Layouts\Layout;
+use WhereToBuyTemplates\Settings;
+
+final class Installer {
+
+	public const BACKUPS = 'wtbt_backups';
+
+	/** Template slug => Layout method that builds it. */
+	public const TEMPLATES = array(
+		'single-wtb_item'  => 'single',
+		'archive-wtb_item' => 'archive',
+	);
+
+	/**
+	 * Install one or both templates from a layout.
+	 *
+	 * @param list<string> $slugs Template slugs (keys of TEMPLATES).
+	 * @return list<string> Slugs installed.
+	 */
+	public static function install( Layout $layout, array $slugs ): array {
+		$slugs = array_values( array_intersect( $slugs, array_keys( self::TEMPLATES ) ) );
+		if ( ! $slugs ) {
+			return array();
+		}
+
+		$trees = array();
+		foreach ( $slugs as $slug ) {
+			$trees[ $slug ] = self::page( $layout->{self::TEMPLATES[ $slug ]}() );
+		}
+
+		$styles = Etch::upsertStyles( $layout->styles() );
+
+		$backups = self::backups();
+		// Keep the first CSS seen for each selector: undo goes back to before the add-on.
+		$backups['styles'] += $styles['previous'];
+		foreach ( $trees as $slug => $tree ) {
+			$content  = Node::serializeAll( array_map( static fn ( Node $n ): Node => $n->resolveStyles( $styles['ids'] ), $tree ) );
+			$existing = self::find( $slug );
+			if ( ! isset( $backups['templates'][ $slug ] ) ) {
+				$backups['templates'][ $slug ] = array(
+					'time'    => time(),
+					'content' => $existing ? $existing->post_content : null,
+				);
+			}
+			self::save( $slug, $content, $existing );
+		}
+		update_option( self::BACKUPS, $backups, false );
+
+		return $slugs;
+	}
+
+	/**
+	 * Put back what a template held before the add-on first replaced it. Once no template is
+	 * left to put back, the styles the add-on changed are put back too (not before: the other
+	 * template may still use them). Returns false when there's nothing to restore.
+	 */
+	public static function restore( string $slug ): bool {
+		$backups = self::backups();
+		$backup  = $backups['templates'][ $slug ] ?? null;
+		if ( ! is_array( $backup ) ) {
+			return false;
+		}
+		$existing = self::find( $slug );
+		if ( null === $backup['content'] ) {
+			if ( $existing ) {
+				wp_delete_post( $existing->ID, true );
+			}
+		} else {
+			self::save( $slug, (string) $backup['content'], $existing );
+		}
+		unset( $backups['templates'][ $slug ] );
+		if ( ! $backups['templates'] ) {
+			if ( $backups['styles'] ) {
+				Etch::upsertStyles( $backups['styles'] );
+			}
+			delete_option( self::BACKUPS );
+			return true;
+		}
+		update_option( self::BACKUPS, $backups, false );
+		return true;
+	}
+
+	public static function hasBackup( string $slug ): bool {
+		return isset( self::backups()['templates'][ $slug ] );
+	}
+
+	/** @return array{templates: array<string, array{time: int, content: string|null}>, styles: array<string, string>} */
+	private static function backups(): array {
+		$saved = get_option( self::BACKUPS, array() );
+		$saved = is_array( $saved ) ? $saved : array();
+		return array(
+			'templates' => is_array( $saved['templates'] ?? null ) ? $saved['templates'] : array(),
+			'styles'    => is_array( $saved['styles'] ?? null ) ? $saved['styles'] : array(),
+		);
+	}
+
+	/**
+	 * The full template: header component, <main> holding the layout, footer component.
+	 *
+	 * @param list<Node> $main Layout sections.
+	 * @return list<Node>
+	 */
+	public static function page( array $main ): array {
+		$out    = array();
+		$header = (int) Settings::get( 'header' );
+		$footer = (int) Settings::get( 'footer' );
+		if ( $header > 0 ) {
+			$out[] = Build::component( $header );
+		}
+		$out[] = Build::el( 'main', null, $main, array( 'id' => 'main' ), 'Main' );
+		if ( $footer > 0 ) {
+			$out[] = Build::component( $footer );
+		}
+		return $out;
+	}
+
+	/** The theme's saved template with this slug, if any. */
+	public static function find( string $slug ): ?\WP_Post {
+		$posts = get_posts(
+			array(
+				'post_type'      => 'wp_template',
+				'name'           => $slug,
+				'post_status'    => array( 'publish', 'draft' ),
+				'posts_per_page' => 1,
+				'no_found_rows'  => true,
+				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
+					array(
+						'taxonomy' => 'wp_theme',
+						'field'    => 'name',
+						'terms'    => get_stylesheet(),
+					),
+				),
+			)
+		);
+		return $posts ? $posts[0] : null;
+	}
+
+	private static function save( string $slug, string $content, ?\WP_Post $existing ): void {
+		$titles = array(
+			'single-wtb_item'  => __( 'Where to Buy item', 'where-to-buy-templates' ),
+			'archive-wtb_item' => __( 'Where to Buy list', 'where-to-buy-templates' ),
+		);
+		if ( $existing ) {
+			$result = wp_update_post(
+				array(
+					'ID'           => $existing->ID,
+					'post_content' => wp_slash( $content ),
+				),
+				true
+			);
+		} else {
+			$result = wp_insert_post(
+				array(
+					'post_type'    => 'wp_template',
+					'post_status'  => 'publish',
+					'post_name'    => $slug,
+					'post_title'   => $titles[ $slug ] ?? $slug,
+					'post_content' => wp_slash( $content ),
+				),
+				true
+			);
+			if ( ! is_wp_error( $result ) ) {
+				wp_set_post_terms( (int) $result, array( get_stylesheet() ), 'wp_theme' );
+			}
+		}
+		if ( is_wp_error( $result ) ) {
+			throw new \RuntimeException( $result->get_error_message() );
+		}
+	}
+}
