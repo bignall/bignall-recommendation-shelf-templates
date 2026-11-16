@@ -1,9 +1,10 @@
 <?php
 /**
- * Puts a layout's templates and styles into the site's Etch.
+ * Puts a layout's templates into the site: Etch blocks and Etch styles when Etch is active,
+ * otherwise core blocks for the active block theme.
  *
  * Templates are saved as the theme's own single-wtb_item / archive-wtb_item templates, which is
- * where Etch keeps the templates it edits. A template the site already has is backed up first
+ * where both Etch and the Site Editor keep the templates they edit. A template the site already has is backed up first
  * (and WordPress keeps a revision), so it can be put back.
  *
  * @package WhereToBuyTemplates
@@ -38,21 +39,31 @@ final class Installer {
 			return array();
 		}
 
-		$trees = array();
-		foreach ( $slugs as $slug ) {
-			$trees[ $slug ] = self::page( $layout->{self::TEMPLATES[ $slug ]}() );
+		$contents = array();
+		$backups  = self::backups();
+		if ( Etch::active() ) {
+			$trees = array();
+			foreach ( $slugs as $slug ) {
+				$trees[ $slug ] = self::page( $layout->{self::TEMPLATES[ $slug ]}() );
+			}
+			$styles = Etch::upsertStyles( $layout->styles() );
+			// Keep the first CSS seen for each selector: undo goes back to before the add-on.
+			$backups['styles'] += $styles['previous'];
+			foreach ( $trees as $slug => $tree ) {
+				$contents[ $slug ] = Node::serializeAll( array_map( static fn ( Node $n ): Node => $n->resolveStyles( $styles['ids'] ), $tree ) );
+			}
+		} else {
+			// Block theme: core blocks, styled by the add-on's own stylesheet.
+			foreach ( $slugs as $slug ) {
+				$contents[ $slug ] = 'single' === self::TEMPLATES[ $slug ] ? $layout->blockSingle() : $layout->blockArchive();
+			}
 		}
 
-		$styles = Etch::upsertStyles( $layout->styles() );
-
-		$backups = self::backups();
-		// Keep the first CSS seen for each selector: undo goes back to before the add-on.
-		$backups['styles'] += $styles['previous'];
-		foreach ( $trees as $slug => $tree ) {
-			$content  = Node::serializeAll( array_map( static fn ( Node $n ): Node => $n->resolveStyles( $styles['ids'] ), $tree ) );
+		foreach ( $contents as $slug => $content ) {
 			$existing = self::find( $slug );
-			if ( ! isset( $backups['templates'][ $slug ] ) ) {
-				$backups['templates'][ $slug ] = array(
+			$key      = self::key( $slug );
+			if ( ! isset( $backups['templates'][ $key ] ) ) {
+				$backups['templates'][ $key ] = array(
 					'time'    => time(),
 					'content' => $existing ? $existing->post_content : null,
 				);
@@ -71,7 +82,8 @@ final class Installer {
 	 */
 	public static function restore( string $slug ): bool {
 		$backups = self::backups();
-		$backup  = $backups['templates'][ $slug ] ?? null;
+		$key     = self::key( $slug );
+		$backup  = $backups['templates'][ $key ] ?? null;
 		if ( ! is_array( $backup ) ) {
 			return false;
 		}
@@ -83,7 +95,7 @@ final class Installer {
 		} else {
 			self::save( $slug, (string) $backup['content'], $existing );
 		}
-		unset( $backups['templates'][ $slug ] );
+		unset( $backups['templates'][ $key ] );
 		if ( ! $backups['templates'] ) {
 			if ( $backups['styles'] ) {
 				Etch::upsertStyles( $backups['styles'] );
@@ -96,7 +108,12 @@ final class Installer {
 	}
 
 	public static function hasBackup( string $slug ): bool {
-		return isset( self::backups()['templates'][ $slug ] );
+		return isset( self::backups()['templates'][ self::key( $slug ) ] );
+	}
+
+	/** Backups are kept per theme, as templates are: "theme//slug". */
+	private static function key( string $slug ): string {
+		return get_stylesheet() . '//' . $slug;
 	}
 
 	/** @return array{templates: array<string, array{time: int, content: string|null}>, styles: array<string, string>} */
@@ -129,25 +146,27 @@ final class Installer {
 		return $out;
 	}
 
-	/** The theme's saved template with this slug, if any. */
+	/**
+	 * The active theme's saved template with this slug, if any. The theme is checked on each post
+	 * rather than with a tax_query: when the theme has no wp_theme term yet, a tax_query on it
+	 * matches nothing and WordPress drops the condition, which would return another theme's template.
+	 */
 	public static function find( string $slug ): ?\WP_Post {
 		$posts = get_posts(
 			array(
 				'post_type'      => 'wp_template',
 				'name'           => $slug,
 				'post_status'    => array( 'publish', 'draft' ),
-				'posts_per_page' => 1,
+				'posts_per_page' => -1,
 				'no_found_rows'  => true,
-				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query
-					array(
-						'taxonomy' => 'wp_theme',
-						'field'    => 'name',
-						'terms'    => get_stylesheet(),
-					),
-				),
 			)
 		);
-		return $posts ? $posts[0] : null;
+		foreach ( $posts as $post ) {
+			if ( has_term( get_stylesheet(), 'wp_theme', $post ) ) {
+				return $post;
+			}
+		}
+		return null;
 	}
 
 	private static function save( string $slug, string $content, ?\WP_Post $existing ): void {

@@ -24,7 +24,7 @@ final class Rows extends Layout {
 	}
 
 	public function description(): string {
-		return __( 'Bold and editorial. A heading band in your brand colour, then one item per row with its photo, description and store buttons. The item page opens with a large photo and title on the brand colour.', 'where-to-buy-templates' );
+		return __( 'Bold and editorial. A heading band in a strong colour (your brand colour with Etch, your theme’s text colour in block themes), then one item per row with its photo, description and store buttons. The item page opens with a large photo and title on the same band.', 'where-to-buy-templates' );
 	}
 
 	public function archive(): array {
@@ -138,6 +138,14 @@ final class Rows extends Layout {
 				'Notes'
 			),
 		);
+	}
+
+	public function blockSingle(): string {
+		return \WhereToBuyTemplates\BlockTheme\Rows::single();
+	}
+
+	public function blockArchive(): string {
+		return \WhereToBuyTemplates\BlockTheme\Rows::archive();
 	}
 
 	protected function ownStyles(): array {

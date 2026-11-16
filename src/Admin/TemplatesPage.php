@@ -1,7 +1,8 @@
 <?php
 /**
- * Where to Buy → Templates: pick a layout and install it into Etch, choose the header and footer,
- * and put back what was there before.
+ * Where to Buy → Templates: pick a layout and install it (into Etch when Etch is active, otherwise
+ * as Site Editor templates for the block theme), choose the Etch header and footer, and put back
+ * what was there before.
  *
  * @package WhereToBuyTemplates
  */
@@ -56,13 +57,16 @@ final class TemplatesPage {
 			<h1><?php esc_html_e( 'Where to Buy: Templates', 'where-to-buy-templates' ); ?></h1>
 			<?php App::plugin()->notices()->print(); ?>
 
-			<?php if ( ! Etch::active() ) : ?>
-				<div class="notice notice-warning inline"><p><?php esc_html_e( 'Etch isn’t active on this site. These layouts are built for Etch; install and activate Etch to use them.', 'where-to-buy-templates' ); ?></p></div>
+			<?php
+			$etch = Etch::active();
+			if ( ! $etch && ! wp_is_block_theme() ) :
+				?>
+				<div class="notice notice-warning inline"><p><?php esc_html_e( 'These layouts need a block theme (such as Twenty Twenty-Five) or Etch. Your theme is a classic theme, so Where to Buy uses its own item cards and buy boxes instead.', 'where-to-buy-templates' ); ?></p></div>
 				<?php
 				echo '</div>';
 				return;
 			endif;
-			$components = Etch::components();
+			$components = $etch ? Etch::components() : array();
 			?>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -93,7 +97,9 @@ final class TemplatesPage {
 								echo esc_html(
 									$existing
 										? __( 'Your site has this template. Installing replaces it; you can put it back.', 'where-to-buy-templates' )
-										: __( 'Not set up yet.', 'where-to-buy-templates' )
+										: ( $etch
+											? __( 'Not set up yet.', 'where-to-buy-templates' )
+											: __( 'Using the basic template from Where to Buy.', 'where-to-buy-templates' ) )
 								);
 								?>
 							</td>
@@ -101,7 +107,15 @@ final class TemplatesPage {
 					<?php endforeach; ?>
 					</tbody>
 				</table>
-				<p class="description"><?php esc_html_e( 'Installing adds the layout’s styles to Etch (classes starting wtb-) and saves the templates, ready to edit in Etch. Colours, fonts and spacing follow your Automatic.css settings.', 'where-to-buy-templates' ); ?></p>
+				<p class="description">
+					<?php
+					if ( $etch ) {
+						esc_html_e( 'Installing adds the layout’s styles to Etch (classes starting wtb-) and saves the templates, ready to edit in Etch. Colours, fonts and spacing follow your Automatic.css settings.', 'where-to-buy-templates' );
+					} else {
+						esc_html_e( 'Installing saves the templates to your theme, ready to edit in Appearance → Editor. They’re built from core blocks, and their colours, fonts and spacing follow your theme’s styles.', 'where-to-buy-templates' );
+					}
+					?>
+				</p>
 				<?php submit_button( __( 'Install templates', 'where-to-buy-templates' ) ); ?>
 			</form>
 
@@ -122,6 +136,13 @@ final class TemplatesPage {
 					</form>
 				<?php endforeach; ?>
 			<?php endif; ?>
+
+			<?php if ( ! $etch ) : ?>
+		</div>
+				<?php
+				return;
+			endif;
+			?>
 
 			<h2><?php esc_html_e( 'Header and footer', 'where-to-buy-templates' ); ?></h2>
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
@@ -159,8 +180,14 @@ final class TemplatesPage {
 		} else {
 			try {
 				Installer::install( $layout, $slugs );
-				/* translators: %s: layout name */
-				$notes->flash( 'success', sprintf( __( 'Installed the %s layout. Open the templates in Etch to make them your own.', 'where-to-buy-templates' ), $layout->label() ) );
+				$notes->flash(
+					'success',
+					Etch::active()
+						/* translators: %s: layout name */
+						? sprintf( __( 'Installed the %s layout. Open the templates in Etch to make them your own.', 'where-to-buy-templates' ), $layout->label() )
+						/* translators: %s: layout name */
+						: sprintf( __( 'Installed the %s layout. Open the templates in Appearance → Editor to make them your own.', 'where-to-buy-templates' ), $layout->label() )
+				);
 			} catch ( \Throwable $e ) {
 				/* translators: %s: error message */
 				$notes->flash( 'error', sprintf( __( 'The templates could not be installed: %s', 'where-to-buy-templates' ), $e->getMessage() ) );

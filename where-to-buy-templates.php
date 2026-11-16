@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Where to Buy Templates
  * Plugin URI:        https://bignall.github.io/where-to-buy/
- * Description:       Ready-made Etch templates for Where to Buy: an item page and a list page in two layouts, styled from your Automatic.css settings.
+ * Description:       Ready-made templates for Where to Buy: an item page and a list page in two layouts, for Etch or any block theme.
  * Version:           0.1.0
  * Requires at least: 6.7
  * Requires PHP:      8.1

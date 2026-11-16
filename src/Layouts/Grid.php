@@ -111,6 +111,14 @@ final class Grid extends Layout {
 		);
 	}
 
+	public function blockSingle(): string {
+		return \WhereToBuyTemplates\BlockTheme\Grid::single();
+	}
+
+	public function blockArchive(): string {
+		return \WhereToBuyTemplates\BlockTheme\Grid::archive();
+	}
+
 	protected function ownStyles(): array {
 		$display = "font-family: var(--wtbt-heading-font);\nfont-weight: 600;\ntext-wrap: balance;\ncolor: var(--wtbt-primary);\nmargin: 0;";
 
