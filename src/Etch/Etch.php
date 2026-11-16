@@ -48,20 +48,23 @@ final class Etch {
 	}
 
 	/**
-	 * Every Etch style, as Etch returns them.
+	 * Every Etch style, keyed by style id, exactly as Etch stores them. (PUT /etch-api/styles
+	 * saves its body as the whole etch_styles option, so it must go back in this same shape.)
 	 *
-	 * @return list<array<string, mixed>>
+	 * @return array<string, array<string, mixed>>
 	 */
 	public static function styles(): array {
 		$data = self::request( 'GET', '/etch-api/styles' );
+		if ( is_object( $data ) ) {
+			$data = get_object_vars( $data );
+		}
 		if ( ! is_array( $data ) ) {
 			return array();
 		}
 		$out = array();
-		foreach ( $data as $key => $style ) {
+		foreach ( $data as $id => $style ) {
 			if ( is_array( $style ) ) {
-				$style['id'] = (string) ( $style['id'] ?? $key );
-				$out[]       = $style;
+				$out[ (string) $id ] = $style;
 			}
 		}
 		return $out;
@@ -76,33 +79,30 @@ final class Etch {
 	 */
 	public static function upsertStyles( array $css ): array {
 		$styles   = self::styles();
-		$taken    = array_column( $styles, 'id' );
 		$ids      = array();
 		$previous = array();
 
 		foreach ( $css as $selector => $rules ) {
 			$found = null;
-			foreach ( $styles as $i => $style ) {
+			foreach ( $styles as $id => $style ) {
 				if ( ( $style['selector'] ?? '' ) === $selector && empty( $style['readonly'] ) ) {
-					$found = $i;
+					$found = (string) $id;
 					break;
 				}
 			}
 			if ( null !== $found ) {
-				$previous[ $selector ]    = (string) ( $styles[ $found ]['css'] ?? '' );
-				$styles[ $found ]['css']  = $rules;
-				$ids[ $selector ]         = (string) $styles[ $found ]['id'];
+				$previous[ $selector ]   = (string) ( $styles[ $found ]['css'] ?? '' );
+				$styles[ $found ]['css'] = $rules;
+				$ids[ $selector ]        = $found;
 				continue;
 			}
-			$id       = self::newId( $taken );
-			$taken[]  = $id;
-			$styles[] = array(
-				'id'         => $id,
-				'type'       => 'class',
-				'selector'   => $selector,
+			$id            = self::newId( array_map( 'strval', array_keys( $styles ) ) );
+			$styles[ $id ] = array(
 				'collection' => 'default',
+				'selector'   => $selector,
 				'css'        => $rules,
 				'readonly'   => false,
+				'type'       => 'class',
 			);
 			$ids[ $selector ] = $id;
 		}
@@ -117,11 +117,14 @@ final class Etch {
 		);
 	}
 
-	/** A style id in Etch's format: 7 lowercase letters and digits. */
+	/**
+	 * A style id in Etch's format: 7 lowercase letters and digits. It starts with a letter so PHP
+	 * never turns it into an integer array key.
+	 */
 	public static function newId( array $taken = array() ): string {
 		do {
-			$id = '';
-			for ( $i = 0; $i < 7; $i++ ) {
+			$id = 'abcdefghijklmnopqrstuvwxyz'[ random_int( 0, 25 ) ];
+			for ( $i = 1; $i < 7; $i++ ) {
 				$id .= 'abcdefghijklmnopqrstuvwxyz0123456789'[ random_int( 0, 35 ) ];
 			}
 		} while ( in_array( $id, $taken, true ) );
