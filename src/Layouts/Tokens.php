@@ -7,6 +7,9 @@
  * without it. Only ACSS variables that mean the same thing in ACSS 3 and 4 are used (not --base,
  * whose meaning changed). Change the look for the whole site by overriding --wtbt-* here.
  *
+ * Containers get gap: 0 because some ACSS setups add a gap between everything in a section,
+ * which would stack on top of the layouts' own spacing and differ from site to site.
+ *
  * @package WhereToBuyTemplates
  */
 
@@ -44,7 +47,7 @@ padding-block: var(--section-space-m, clamp(3rem, 2rem + 4vw, 6rem));
 padding-inline: var(--gutter, clamp(1rem, 4vw, 3rem));
 color: var(--wtbt-ink);
 font-family: var(--wtbt-text-font);
-& [data-etch-element="container"] { max-inline-size: var(--wtbt-width); }
+& [data-etch-element="container"] { max-inline-size: var(--wtbt-width); gap: 0; }
 CSS,
 		);
 	}

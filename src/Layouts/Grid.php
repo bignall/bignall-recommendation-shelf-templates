@@ -130,8 +130,8 @@ CSS,
 			/* List page */
 			'.wtb-hero'            => "background-color: var(--wtbt-tint);\npadding-block-end: var(--wtbt-space-xl);",
 			'.wtb-hero__title'     => $display . "\nfont-size: clamp(2.25rem, 1.5rem + 3vw, 4rem);\nline-height: 1.05;\nletter-spacing: -0.02em;",
-			'.wtb-hero__intro'     => "max-inline-size: 42rem;\nmargin-block-start: var(--wtbt-space-m);\nfont-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);\nline-height: 1.6;\n& p { margin: 0; }\n& p + p { margin-block-start: 0.75em; }",
-			'.wtb-hero__disclosure' => "max-inline-size: 42rem;\nmargin-block-start: var(--wtbt-space-s);\n& .wtb-disclosure { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--wtbt-muted); }\n& a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }",
+			'.wtb-hero__intro'     => "&:empty { display: none; }\nmax-inline-size: 42rem;\nmargin-block-start: var(--wtbt-space-m);\nfont-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem);\nline-height: 1.6;\n& p { margin: 0; }\n& p + p { margin-block-start: 0.75em; }",
+			'.wtb-hero__disclosure' => "&:empty { display: none; }\nmax-inline-size: 42rem;\nmargin-block-start: var(--wtbt-space-s);\n& .wtb-disclosure { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--wtbt-muted); }\n& a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }",
 			'.wtb-cards'           => 'background-color: var(--wtbt-surface);',
 			'.wtb-cards__filters'  => <<<'CSS'
 margin-block-end: var(--wtbt-space-xl);

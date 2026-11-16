@@ -150,8 +150,8 @@ final class Rows extends Layout {
 			'.wtb-band'             => "background-color: var(--wtbt-primary);\ncolor: var(--wtbt-on-primary);",
 			'.wtb-band__inner'      => "display: flex;\nflex-direction: column;\ngap: var(--wtbt-space-m);\nmax-inline-size: 56rem;",
 			'.wtb-band__title'      => $display . "\nfont-size: clamp(2.5rem, 5.6vw, 5rem);\nline-height: 1.05;\ncolor: inherit;",
-			'.wtb-band__intro'      => "font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);\nline-height: 1.6;\n& p { margin: 0; }\n& p + p { margin-block-start: 0.75em; }",
-			'.wtb-band__disclosure' => "& .wtb-disclosure { margin: 0; " . str_replace( "\n", ' ', $label ) . " line-height: 1.6; color: inherit; opacity: 0.8; }\n& a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }",
+			'.wtb-band__intro'      => "&:empty { display: none; }\nfont-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);\nline-height: 1.6;\n& p { margin: 0; }\n& p + p { margin-block-start: 0.75em; }",
+			'.wtb-band__disclosure' => "&:empty { display: none; }\n& .wtb-disclosure { margin: 0; " . str_replace( "\n", ' ', $label ) . " line-height: 1.6; color: inherit; opacity: 0.8; }\n& a { color: inherit; text-decoration: underline; text-underline-offset: 0.2em; }",
 			'.wtb-band__filters'    => <<<'CSS'
 & .wtb-category { padding: 0.45rem 1rem; border: 1px solid color-mix(in oklab, var(--wtbt-on-primary) 35%, transparent); border-radius: 999px; font-size: 0.9375rem; color: inherit; text-decoration: none; }
 & .wtb-category:hover, & .wtb-category:focus-visible { border-color: var(--wtbt-accent); }
@@ -174,7 +174,7 @@ CSS,
 			'.wtb-row__photo'       => "display: flex;\nalign-items: center;\njustify-content: center;\naspect-ratio: 1;\npadding: var(--wtbt-space-s);\nborder-radius: var(--wtbt-radius);\nbackground-color: var(--wtbt-surface);\nbox-shadow: 0 1rem 2rem -0.75rem color-mix(in oklab, var(--wtbt-primary) 40%, transparent);\ntransition: transform 0.3s ease;\n&:hover { transform: translateY(-4px); }\n@media (prefers-reduced-motion: reduce) { transition: none; &:hover { transform: none; } }",
 			'.wtb-row__img'         => "display: block;\nmax-inline-size: 100%;\nmax-block-size: 100%;\ninline-size: auto;\nblock-size: auto;\nobject-fit: contain;",
 			'.wtb-row__body'        => "display: flex;\nflex-direction: column;\nalign-items: flex-start;\ngap: var(--wtbt-space-s);\nmin-inline-size: 0;\nmax-inline-size: 40rem;",
-			'.wtb-row__title'       => $display . "\nfont-size: clamp(1.75rem, 3.5vw, 3rem);\nline-height: 1.05;\nletter-spacing: -0.025em;\ncolor: var(--wtbt-primary);\n& a { color: inherit; text-decoration: none; }\n& a:hover, & a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }",
+			'.wtb-row__title'       => $display . "\nfont-size: clamp(1.75rem, 3.5vw, 3rem);\nline-height: 1.05;\nletter-spacing: -0.025em;\ncolor: var(--wtbt-primary);\n@media (width < 48rem) { font-size: 1.375rem; line-height: 1.15; letter-spacing: -0.01em; }\n& a { color: inherit; text-decoration: none; }\n& a:hover, & a:focus-visible { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }",
 			'.wtb-row__excerpt'     => "margin: 0;\nfont-size: 1.0625rem;\nline-height: 1.6;\n@media (width < 48rem) { display: none; }",
 			'.wtb-row__buy'         => "align-self: stretch;\n& .wtb-box { margin: 0; --wtb-line: var(--wtbt-line); }\n& .wtb-box__heading { " . str_replace( "\n", ' ', $label ) . " font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--wtbt-secondary); }\n@media (width < 48rem) { grid-column: 1 / -1; }",
 
@@ -193,8 +193,8 @@ max-inline-size: 36rem;
 padding-block-start: var(--wtbt-space-s);
 border-block-start: 1px solid color-mix(in oklab, var(--wtbt-on-primary) 25%, transparent);
 & .wtb-box { margin: 0; --wtb-ink: var(--wtbt-on-primary); --wtb-muted: color-mix(in oklab, var(--wtbt-on-primary) 75%, transparent); --wtb-accent: var(--wtbt-accent); --wtb-line: transparent; }
-& .wtb-box__heading { font-family: var(--wtbt-label-font); font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 0.875rem; color: var(--wtbt-accent); }
-&& .wtb-store { color: var(--wtbt-primary); }
+& .wtb-box__heading { font-family: var(--wtbt-label-font); font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 0.875rem; color: inherit; }
+&& .wtb-store { color: var(--wtbt-ink); }
 && .wtb-store:hover { border-color: var(--wtbt-accent); }
 & .wtb-box__note { font-family: var(--wtbt-label-font); font-size: 0.75rem; }
 CSS,
