@@ -40,6 +40,13 @@ jobs:
           fi
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
 
+      - name: Check Freemius keys are set
+        run: |
+          if grep -Eq "public const (ID|PUBLIC_KEY) = '';" src/Licence.php; then
+            echo "::error::Fill in Licence::ID and Licence::PUBLIC_KEY in src/Licence.php before releasing."
+            exit 1
+          fi
+
       - name: Build zip
         run: bin/build-zip.sh
 
@@ -47,7 +54,7 @@ jobs:
         run: |
           ZIP="dist/where-to-buy-templates-${{ steps.version.outputs.version }}.zip"
           unzip -tq "$ZIP"
-          for f in where-to-buy-templates.php vendor/autoload.php vendor-prefixed/autoload.php src/Bootstrap.php; do
+          for f in where-to-buy-templates.php vendor/autoload.php vendor-prefixed/autoload.php src/Bootstrap.php vendor/freemius/wordpress-sdk/start.php; do
             unzip -l "$ZIP" "where-to-buy-templates/$f" > /dev/null || { echo "::error::Missing $f in zip"; exit 1; }
           done
           mkdir -p /tmp/check && unzip -q "$ZIP" -d /tmp/check

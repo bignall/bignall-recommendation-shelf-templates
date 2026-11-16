@@ -4,7 +4,7 @@ Requires at least: 6.7
 Tested up to: 6.8
 Requires PHP: 8.1
 Requires Plugins: where-to-buy
-Stable tag: 0.1.0
+Stable tag: 1.0.0
 License: GPL-2.0-or-later
 
 Ready-made templates for Where to Buy: an item page and a list page in two layouts, for Etch or any block theme.
@@ -36,9 +36,17 @@ Installing replaces templates your site already has for the active theme. The fi
 
 Once the templates are installed, Where to Buy Templates can be deactivated and deleted: the templates, and their styles in Etch or in Additional CSS, stay on the site. Where to Buy itself must stay active. Add the add-on again to install another layout or to put templates back; its undo history is kept.
 
+= Licence =
+
+A one-time licence (1 site or unlimited sites) lets a site install templates. Activate it under Where to Buy → Templates licence. Templates already installed keep working without a licence, and Put back always works.
+
 Requires Where to Buy 0.5.0 or newer, and either Etch or a block theme.
 
 == Changelog ==
+
+= 1.0.0 =
+* Licensing through Freemius: a licence is needed to install templates. Put back always works.
+* Where to Buy → Templates licence page for activating and managing the licence.
 
 = 0.1.0 =
 * First version: Grid and Rows layouts for Etch and for block themes.
