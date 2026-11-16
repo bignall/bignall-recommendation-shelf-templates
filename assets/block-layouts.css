@@ -1,10 +1,13 @@
 /*
  * Where to Buy Templates: Grid and Rows for block themes.
  *
+ * Installing copies this CSS into the theme's Additional CSS (Appearance → Editor → Styles →
+ * Additional CSS), between start and end markers, so the templates keep their look without the
+ * add-on. Edit it there; installing again replaces what's between the markers.
+ *
  * Colours and fonts come from the theme: its base and contrast colours from theme.json (with
  * neutral fallbacks for themes that name them differently), and its own heading and body fonts.
- * Side padding follows the theme's root padding. To restyle,
- * override the --wtbt-* variables on .wtbt in your theme or in Appearance → Editor → Styles → CSS.
+ * Side padding follows the theme's root padding. To restyle, change the --wtbt-* variables on .wtbt.
  */
 
 .wtbt {

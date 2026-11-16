@@ -18,7 +18,7 @@ Adds Where to Buy → Templates. Pick a layout, press Install templates, and you
 
 = Block themes =
 
-The templates are made of core blocks (Query Loop, Featured Image, Post Title, Post Excerpt, Post Content, the theme's header and footer parts) plus Where to Buy's Store buttons block and shortcodes, so they can be edited in Appearance → Editor like any other template. Their styles are in assets/block-layouts.css (classes starting wtbt-) and take the theme's base and contrast colours and its fonts. To restyle, override the --wtbt-* variables on .wtbt, for example in Appearance → Editor → Styles → Additional CSS.
+The templates are made of core blocks (Query Loop, Featured Image, Post Title, Post Excerpt, Post Content, the theme's header and footer parts) plus Where to Buy's Store buttons block and shortcodes, so they can be edited in Appearance → Editor like any other template. Their styles (classes starting wtbt-) are copied into the theme's Additional CSS in Appearance → Editor → Styles, between start and end markers, and take the theme's base and contrast colours and its fonts. To restyle, edit them there, for example the --wtbt-* variables on .wtbt.
 
 Classic (non-block) themes can't use templates like these; Where to Buy's own item cards and buy boxes keep working there.
 
@@ -33,6 +33,8 @@ Styles are added to Etch as ordinary classes starting with wtb-, so you can chan
 The templates use Where to Buy's shortcodes for the introduction, disclosure, back link and category links. The list page title, introduction and disclosure are set in Where to Buy → General Settings → List page.
 
 Installing replaces templates your site already has for the active theme. The first version of each is kept: "Put back" restores it (with Etch, once both templates are put back, any wtb- styles that existed before are restored too).
+
+Once the templates are installed, Where to Buy Templates can be deactivated and deleted: the templates, and their styles in Etch or in Additional CSS, stay on the site. Where to Buy itself must stay active. Add the add-on again to install another layout or to put templates back; its undo history is kept.
 
 Requires Where to Buy 0.5.0 or newer, and either Etch or a block theme.
 

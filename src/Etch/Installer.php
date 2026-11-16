@@ -14,6 +14,7 @@ declare(strict_types=1);
 
 namespace WhereToBuyTemplates\Etch;
 
+use WhereToBuyTemplates\BlockTheme\Css;
 use WhereToBuyTemplates\Layouts\Layout;
 use WhereToBuyTemplates\Settings;
 
@@ -53,10 +54,12 @@ final class Installer {
 				$contents[ $slug ] = Node::serializeAll( array_map( static fn ( Node $n ): Node => $n->resolveStyles( $styles['ids'] ), $tree ) );
 			}
 		} else {
-			// Block theme: core blocks, styled by the add-on's own stylesheet.
+			// Block theme: core blocks, styled by CSS saved in the theme's Additional CSS (so the
+			// templates keep their look if this add-on is removed).
 			foreach ( $slugs as $slug ) {
 				$contents[ $slug ] = 'single' === self::TEMPLATES[ $slug ] ? $layout->blockSingle() : $layout->blockArchive();
 			}
+			Css::install();
 		}
 
 		foreach ( $contents as $slug => $content ) {
@@ -96,6 +99,11 @@ final class Installer {
 			self::save( $slug, (string) $backup['content'], $existing );
 		}
 		unset( $backups['templates'][ $key ] );
+		$theme_left = array_filter( array_keys( $backups['templates'] ), static fn ( $k ): bool => str_starts_with( (string) $k, get_stylesheet() . '//' ) );
+		if ( ! $theme_left && ! Etch::active() && wp_is_block_theme() ) {
+			// Neither template is ours any more in this theme: take our CSS out of Additional CSS.
+			Css::remove();
+		}
 		if ( ! $backups['templates'] ) {
 			if ( $backups['styles'] ) {
 				Etch::upsertStyles( $backups['styles'] );

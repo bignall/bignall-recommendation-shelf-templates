@@ -18,7 +18,6 @@ final class App {
 	public static function boot( Plugin $plugin ): void {
 		self::$plugin = $plugin;
 		load_plugin_textdomain( 'where-to-buy-templates', false, dirname( $plugin->basename() ) . '/languages' );
-		BlockTheme\Assets::init();
 		if ( is_admin() ) {
 			Admin\TemplatesPage::init();
 		}

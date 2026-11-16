@@ -112,7 +112,7 @@ final class TemplatesPage {
 					if ( $etch ) {
 						esc_html_e( 'Installing adds the layout’s styles to Etch (classes starting wtb-) and saves the templates, ready to edit in Etch. Colours, fonts and spacing follow your Automatic.css settings.', 'where-to-buy-templates' );
 					} else {
-						esc_html_e( 'Installing saves the templates to your theme, ready to edit in Appearance → Editor. They’re built from core blocks, and their colours, fonts and spacing follow your theme’s styles.', 'where-to-buy-templates' );
+						esc_html_e( 'Installing saves the templates to your theme, ready to edit in Appearance → Editor, and adds their styles to your theme’s Additional CSS (classes starting wtbt-). They’re built from core blocks, and their colours and fonts follow your theme’s styles.', 'where-to-buy-templates' );
 					}
 					?>
 				</p>
@@ -138,6 +138,7 @@ final class TemplatesPage {
 			<?php endif; ?>
 
 			<?php if ( ! $etch ) : ?>
+				<?php self::removalNote( false ); ?>
 		</div>
 				<?php
 				return;
@@ -166,7 +167,25 @@ final class TemplatesPage {
 				<p class="description"><?php esc_html_e( 'The Etch components placed above and below the templates. Takes effect the next time you install.', 'where-to-buy-templates' ); ?></p>
 				<?php submit_button( __( 'Save', 'where-to-buy-templates' ), 'secondary' ); ?>
 			</form>
+			<?php self::removalNote( true ); ?>
 		</div>
+		<?php
+	}
+
+	/** Where to Buy Templates isn't needed once the templates are installed. */
+	private static function removalNote( bool $etch ): void {
+		?>
+		<h2><?php esc_html_e( 'After installing', 'where-to-buy-templates' ); ?></h2>
+		<p style="max-width:48rem">
+			<?php
+			if ( $etch ) {
+				esc_html_e( 'Once you’re happy with the templates, you can deactivate and delete Where to Buy Templates. The templates and their styles are saved in Etch, so nothing changes on your site and the add-on adds no load to it.', 'where-to-buy-templates' );
+			} else {
+				esc_html_e( 'Once you’re happy with the templates, you can deactivate and delete Where to Buy Templates. The templates are saved in your theme and their styles in its Additional CSS, so nothing changes on your site and the add-on adds no load to it.', 'where-to-buy-templates' );
+			}
+			?>
+		</p>
+		<p class="description" style="max-width:48rem"><?php esc_html_e( 'Where to Buy itself must stay active: it provides the store buttons, the item pages and the list page. To install another layout or use Put back, add Where to Buy Templates again; its undo history is kept.', 'where-to-buy-templates' ); ?></p>
 		<?php
 	}
 
