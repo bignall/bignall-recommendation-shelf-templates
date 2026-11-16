@@ -24,10 +24,10 @@ use WhereToBuyTemplates\Vendor\Bignall\WPFoundation\Plugin;
 final class Licence {
 
 	/** Freemius product ID, from the Freemius dashboard (Settings → Keys). */
-	public const ID = '';
+	public const ID = '45196';
 
 	/** Freemius public key (starts pk_). Public by design: it ships in the plugin. */
-	public const PUBLIC_KEY = '';
+	public const PUBLIC_KEY = 'pk_47e4c8eb7e0247639eb3050900105';
 
 	public const SLUG = 'where-to-buy-templates';
 	public const PAGE = 'wtb-templates-licence';
