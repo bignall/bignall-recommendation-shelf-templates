@@ -1,5 +1,5 @@
 === Where to Buy Templates ===
-Contributors: arbe
+Contributors: bignall
 Requires at least: 6.7
 Tested up to: 6.8
 Requires PHP: 8.1
