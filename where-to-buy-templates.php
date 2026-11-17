@@ -3,11 +3,12 @@
  * Plugin Name:       Where to Buy Templates
  * Plugin URI:        https://rbcreativesolutions.net/where-to-buy-templates/
  * Description:       Ready-made templates for Where to Buy: an item page and a list page in two layouts, for Etch or any block theme.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.7
  * Requires PHP:      8.1
  * Requires Plugins:  where-to-buy
- * Author:            Arbe
+ * Author:            RB Creative Solutions
+ * Author URI:        https://rbcreativesolutions.net/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       where-to-buy-templates

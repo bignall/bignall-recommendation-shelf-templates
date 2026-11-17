@@ -4,7 +4,7 @@ Requires at least: 6.7
 Tested up to: 6.8
 Requires PHP: 8.1
 Requires Plugins: where-to-buy
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 
 Ready-made templates for Where to Buy: an item page and a list page in two layouts, for Etch or any block theme.
@@ -43,6 +43,9 @@ A one-time licence (1 site or unlimited sites) lets a site install templates. Ac
 Requires Where to Buy 0.5.0 or newer, and either Etch or a block theme.
 
 == Changelog ==
+
+= 1.0.1 =
+* Author is now RB Creative Solutions.
 
 = 1.0.0 =
 * Licensing through Freemius: a licence is needed to install templates. Put back always works.
