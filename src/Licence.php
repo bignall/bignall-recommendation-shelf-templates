@@ -9,6 +9,9 @@
  * Freemius gets its own "Templates licence" page (where it shows licence activation), so the
  * Templates page, and its Put back buttons, are never hidden behind the activation screen.
  *
+ * Buying happens on the product page, not Freemius's built-in pricing screen, so buyers see the
+ * same prices, refund terms and support wording as on the website.
+ *
  * Until ID and PUBLIC_KEY are filled in, Freemius isn't loaded and the build counts as licensed,
  * so development builds can be tested. The release workflow refuses to build without them.
  *
@@ -28,6 +31,9 @@ final class Licence {
 
 	/** Freemius public key (starts pk_). Public by design: it ships in the plugin. */
 	public const PUBLIC_KEY = 'pk_47e4c8eb7e0247639eb3050900105';
+
+	/** The product page, where the prices and buy buttons are. */
+	public const PRODUCT_URL = 'https://rbcreativesolutions.net/where-to-buy-templates/';
 
 	public const SLUG = 'where-to-buy-templates';
 	public const PAGE = 'wtb-templates-licence';
@@ -65,10 +71,14 @@ final class Licence {
 					'account' => false,
 					'contact' => false,
 					'support' => false,
+					'pricing' => false,
 					'parent'  => array( 'slug' => 'edit.php?post_type=wtb_item' ),
 				),
 			)
 		);
+
+		// Freemius's own buy and renew links go to the product page too.
+		self::$fs->add_filter( 'pricing_url', static fn (): string => self::PRODUCT_URL );
 
 		// WordPress keeps one uninstall hook per plugin, and both Freemius and WP Foundation
 		// register one. Whichever wins, WP Foundation's cleanup runs.
@@ -110,6 +120,6 @@ final class Licence {
 
 	/** Where to buy a licence. */
 	public static function buyUrl(): string {
-		return null !== self::$fs ? self::$fs->get_upgrade_url() : 'https://rbcreativesolutions.net/where-to-buy-templates/';
+		return self::PRODUCT_URL;
 	}
 }
