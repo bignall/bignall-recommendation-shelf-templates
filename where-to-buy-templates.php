@@ -3,7 +3,7 @@
  * Plugin Name:       Where to Buy Templates
  * Plugin URI:        https://rbcreativesolutions.net/where-to-buy-templates/
  * Description:       Ready-made templates for Where to Buy: an item page and a list page in two layouts, for Etch or any block theme.
- * Version:           1.0.2
+ * Version:           1.1.0
  * Requires at least: 6.7
  * Requires PHP:      8.1
  * Requires Plugins:  where-to-buy
@@ -43,8 +43,5 @@ if ( file_exists( __DIR__ . '/vendor-prefixed/autoload.php' ) ) {
 	require_once __DIR__ . '/vendor-prefixed/autoload.php';
 }
 require_once __DIR__ . '/vendor/autoload.php';
-
-// Freemius must start as the plugin file loads.
-WhereToBuyTemplates\Licence::init( __FILE__ );
 
 WhereToBuyTemplates\Bootstrap::plugin( __FILE__ )->boot();

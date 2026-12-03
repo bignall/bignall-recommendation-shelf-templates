@@ -20,7 +20,6 @@ final class App {
 		load_plugin_textdomain( 'where-to-buy-templates', false, dirname( $plugin->basename() ) . '/languages' );
 		if ( is_admin() ) {
 			Admin\TemplatesPage::init();
-			Admin\LicencePage::init();
 		}
 	}
 

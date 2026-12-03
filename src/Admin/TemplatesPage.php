@@ -15,7 +15,6 @@ use WhereToBuyTemplates\App;
 use WhereToBuyTemplates\Etch\Etch;
 use WhereToBuyTemplates\Etch\Installer;
 use WhereToBuyTemplates\Layouts\Registry;
-use WhereToBuyTemplates\Licence;
 use WhereToBuyTemplates\Settings;
 
 final class TemplatesPage {
@@ -68,19 +67,7 @@ final class TemplatesPage {
 				return;
 			endif;
 			$components = $etch ? Etch::components() : array();
-			$licensed   = Licence::active();
 			?>
-
-			<?php if ( ! $licensed ) : ?>
-				<div class="notice notice-info inline">
-					<p>
-						<?php esc_html_e( 'Activate your licence to install templates. Templates you’ve already installed keep working, and Put back works without a licence.', 'where-to-buy-templates' ); ?>
-						<a href="<?php echo esc_url( Licence::url() ); ?>"><?php esc_html_e( 'Activate a licence', 'where-to-buy-templates' ); ?></a>
-						·
-						<a href="<?php echo esc_url( Licence::buyUrl() ); ?>"><?php esc_html_e( 'Buy a licence', 'where-to-buy-templates' ); ?></a>
-					</p>
-				</div>
-			<?php endif; ?>
 
 			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
 				<input type="hidden" name="action" value="wtbt_install" />
@@ -129,7 +116,7 @@ final class TemplatesPage {
 					}
 					?>
 				</p>
-				<?php submit_button( __( 'Install templates', 'where-to-buy-templates' ), 'primary', 'submit', true, $licensed ? null : array( 'disabled' => 'disabled' ) ); ?>
+				<?php submit_button( __( 'Install templates', 'where-to-buy-templates' ), 'primary' ); ?>
 			</form>
 
 			<?php
@@ -204,11 +191,6 @@ final class TemplatesPage {
 
 	public static function handleInstall(): void {
 		self::guard( 'wtbt_install' );
-		if ( ! Licence::active() ) {
-			App::plugin()->notices()->flash( 'error', __( 'Activate your licence to install templates.', 'where-to-buy-templates' ) );
-			wp_safe_redirect( self::url() );
-			exit;
-		}
 		$layout = Registry::get( sanitize_key( (string) wp_unslash( $_POST['layout'] ?? '' ) ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing -- checked in guard().
 		$slugs  = array_map( 'sanitize_key', (array) wp_unslash( $_POST['templates'] ?? array() ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing
 		$notes  = App::plugin()->notices();

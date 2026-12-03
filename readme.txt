@@ -1,11 +1,12 @@
 === Where to Buy Templates ===
 Contributors: bignall
 Requires at least: 6.7
-Tested up to: 6.8
+Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: where-to-buy
-Stable tag: 1.0.2
+Stable tag: 1.1.0
 License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Ready-made templates for Where to Buy: an item page and a list page in two layouts, for Etch or any block theme.
 
@@ -36,13 +37,22 @@ Installing replaces templates your site already has for the active theme. The fi
 
 Once the templates are installed, Where to Buy Templates can be deactivated and deleted: the templates, and their styles in Etch or in Additional CSS, stay on the site. Where to Buy itself must stay active. Add the add-on again to install another layout or to put templates back; its undo history is kept.
 
-= Licence =
+= Free =
 
-A one-time licence (1 site or unlimited sites) lets a site install templates. Activate it under Where to Buy → Templates licence. Templates already installed keep working without a licence, and Put back always works.
+Where to Buy Templates is free, with every layout included. If it saves you time, you can support its development from the box on the Templates page. You can also register for free there, for priority email support. Registering is optional, and nothing is sent unless you fill in the form.
+
+== External services ==
+
+The Templates page has an optional registration form. Only if you submit it, your name, email address, site address, the plugin's version, the WordPress version and your site's language are sent to RB Creative Solutions (rbcreativesolutions.net), to send you occasional emails about plugin updates and, if you tick the box, tips and news. You confirm by email first, and every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
 
 Requires Where to Buy 0.5.0 or newer, and either Etch or a block theme.
 
 == Changelog ==
+
+= 1.1.0 =
+* Free: no licence needed to install templates. Freemius and the Templates licence page are removed.
+* A support box on the Templates page, with optional free registration shared with Where to Buy and Where to Buy Pro.
+* Built on WP Foundation 0.1.10.
 
 = 1.0.2 =
 * Buy a licence and Freemius's buy and renew links now open the product page. Freemius's built-in pricing screen is turned off.
