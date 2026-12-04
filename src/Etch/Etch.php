@@ -109,7 +109,7 @@ final class Etch {
 
 		$saved = self::request( 'PUT', '/etch-api/styles', $styles );
 		if ( $saved instanceof \WP_Error ) {
-			throw new \RuntimeException( $saved->get_error_message() );
+			throw new \RuntimeException( $saved->get_error_message() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output; shown escaped where caught.
 		}
 		return array(
 			'ids'      => $ids,

@@ -4,7 +4,7 @@ Requires at least: 6.7
 Tested up to: 7.1
 Requires PHP: 8.1
 Requires Plugins: where-to-buy
-Stable tag: 1.1.0
+Stable tag: 1.1.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -41,6 +41,34 @@ Once the templates are installed, Where to Buy Templates can be deactivated and 
 
 Where to Buy Templates is free, with every layout included. If it saves you time, you can support its development from the box on the Templates page. You can also register for free there, for priority email support. Registering is optional, and nothing is sent unless you fill in the form.
 
+== Installation ==
+
+1. Install and activate Where to Buy.
+2. Install and activate Where to Buy Templates from Plugins → Add New.
+3. Go to Where to Buy → Templates, choose Grid or Rows, and press Install templates. With Etch, choose your header and footer components first.
+
+== Frequently Asked Questions ==
+
+= Does it work with my theme? =
+
+It works with Etch, or with any block theme, such as Twenty Twenty-Five. Classic (non-block) themes can't use these templates, but Where to Buy's own item cards and buy boxes keep working there.
+
+= What happens to the templates I already have? =
+
+Installing replaces the item and list templates your site has for the active theme. The first version of each is kept, and "Put back" on the Templates page restores it.
+
+= Can I delete the plugin after installing the templates? =
+
+Yes. The templates and their styles stay on the site. Where to Buy itself must stay active. Add Where to Buy Templates again to switch layouts or put templates back.
+
+= How do I change the colours and fonts? =
+
+In a block theme, edit the --wtbt-* variables in Appearance → Editor → Styles → Additional CSS. With Etch, the layouts take Automatic.css's colours and fonts, and you can edit the --wtbt-* variables on the .wtb-layout class.
+
+= Do I have to register? =
+
+No. Every layout works without registering. Registration is optional, for priority email support.
+
 == External services ==
 
 The Templates page has an optional registration form. Only if you submit it, your name, email address, site address, the plugin's version, the WordPress version and your site's language are sent to RB Creative Solutions (rbcreativesolutions.net), to send you occasional emails about plugin updates and, if you tick the box, tips and news. You confirm by email first, and every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
@@ -48,6 +76,11 @@ The Templates page has an optional registration form. Only if you submit it, you
 Requires Where to Buy 0.5.0 or newer, and either Etch or a block theme.
 
 == Changelog ==
+
+= 1.1.1 =
+* Readme: Installation steps and answers to common questions.
+* Tidier code for the WordPress.org review. Nothing changes in how it works.
+* Translations are left to WordPress to load, as it does for plugins on WordPress.org.
 
 = 1.1.0 =
 * Free: no licence needed to install templates. Freemius and the Templates licence page are removed.

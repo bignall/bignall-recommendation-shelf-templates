@@ -54,7 +54,7 @@ final class Css {
 	private static function post(): array {
 		$post = \WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme(), true );
 		if ( empty( $post['ID'] ) ) {
-			throw new \RuntimeException( __( 'The theme’s styles could not be found.', 'where-to-buy-templates' ) );
+			throw new \RuntimeException( __( 'The theme’s styles could not be found.', 'where-to-buy-templates' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output; shown escaped where caught.
 		}
 		return array(
 			'ID'           => (int) $post['ID'],
@@ -93,7 +93,7 @@ final class Css {
 			true
 		);
 		if ( is_wp_error( $result ) ) {
-			throw new \RuntimeException( $result->get_error_message() );
+			throw new \RuntimeException( $result->get_error_message() ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output; shown escaped where caught.
 		}
 		if ( function_exists( 'wp_clean_theme_json_cache' ) ) {
 			wp_clean_theme_json_cache();
