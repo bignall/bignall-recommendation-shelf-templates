@@ -2,7 +2,7 @@
 /**
  * Unit test bootstrap: WordPress isn't loaded, so stand in for the few functions layouts call.
  *
- * @package WhereToBuyTemplates
+ * @package PickShelfTemplates
  */
 
 require dirname( __DIR__ ) . '/vendor/autoload.php';

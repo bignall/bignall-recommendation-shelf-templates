@@ -1,11 +1,11 @@
 {
-	"name": "arbe/where-to-buy-templates",
-	"description": "Free add-on for Where to Buy: ready-made Etch and block theme templates.",
+	"name": "arbe/pickshelf-templates",
+	"description": "Free add-on for PickShelf: ready-made Etch and block theme templates.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": {
 		"php": ">=8.1",
-		"bignall/wp-foundation": "^0.1.10"
+		"bignall/wp-foundation": "^0.1.11"
 	},
 	"require-dev": {
 		"brianhenryie/strauss": "^0.19",
@@ -13,14 +13,14 @@
 	},
 	"autoload": {
 		"psr-4": {
-			"WhereToBuyTemplates\\": "src/"
+			"PickShelfTemplates\\": "src/"
 		}
 	},
 	"extra": {
 		"strauss": {
 			"target_directory": "vendor-prefixed",
-			"namespace_prefix": "WhereToBuyTemplates\\Vendor\\",
-			"classmap_prefix": "WhereToBuyTemplates_Vendor_",
+			"namespace_prefix": "PickShelfTemplates\\Vendor\\",
+			"classmap_prefix": "PickShelfTemplates_Vendor_",
 			"packages": [
 				"bignall/wp-foundation"
 			],

@@ -7,17 +7,20 @@
  * Our CSS sits between two marker comments, so installing again replaces it and putting the
  * templates back removes it, without touching anything else in Additional CSS.
  *
- * @package WhereToBuyTemplates
+ * @package PickShelfTemplates
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyTemplates\BlockTheme;
+namespace PickShelfTemplates\BlockTheme;
 
 final class Css {
 
-	public const START = '/* Where to Buy Templates: start */';
-	public const END   = '/* Where to Buy Templates: end */';
+	public const START = '/* PickShelf Templates: start */';
+	public const END   = '/* PickShelf Templates: end */';
+
+	/** The markers from before the rename to PickShelf Templates, so an old block is replaced too. */
+	private const OLD = array( '/* Where to Buy Templates: start */', '/* Where to Buy Templates: end */' );
 
 	/** The layouts' stylesheet, as shipped. */
 	public static function source(): string {
@@ -32,7 +35,7 @@ final class Css {
 	/** Take our block out of the theme's Additional CSS. */
 	public static function remove(): void {
 		$css = self::read();
-		if ( str_contains( $css, self::START ) ) {
+		if ( str_contains( $css, self::START ) || str_contains( $css, self::OLD[0] ) ) {
 			self::write( self::strip( $css ) );
 		}
 	}
@@ -46,15 +49,18 @@ final class Css {
 
 	/** $existing without our block. */
 	public static function strip( string $existing ): string {
-		$pattern = '/\s*' . preg_quote( self::START, '/' ) . '.*?' . preg_quote( self::END, '/' ) . '\s*/s';
-		return trim( (string) preg_replace( $pattern, "\n\n", $existing ) );
+		foreach ( array( array( self::START, self::END ), self::OLD ) as $markers ) {
+			$pattern  = '/\s*' . preg_quote( $markers[0], '/' ) . '.*?' . preg_quote( $markers[1], '/' ) . '\s*/s';
+			$existing = (string) preg_replace( $pattern, "\n\n", $existing );
+		}
+		return trim( $existing );
 	}
 
 	/** @return array{ID: int, post_content: string} The theme's user global styles post. */
 	private static function post(): array {
 		$post = \WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme(), true );
 		if ( empty( $post['ID'] ) ) {
-			throw new \RuntimeException( __( 'The theme’s styles could not be found.', 'where-to-buy-templates' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output; shown escaped where caught.
+			throw new \RuntimeException( __( 'The theme’s styles could not be found.', 'pickshelf-templates' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output; shown escaped where caught.
 		}
 		return array(
 			'ID'           => (int) $post['ID'],

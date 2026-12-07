@@ -2,14 +2,14 @@
 /**
  * Starts the add-on once WP Foundation says it's ready.
  *
- * @package WhereToBuyTemplates
+ * @package PickShelfTemplates
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyTemplates;
+namespace PickShelfTemplates;
 
-use WhereToBuyTemplates\Vendor\Bignall\WPFoundation\Plugin;
+use PickShelfTemplates\Vendor\Bignall\WPFoundation\Plugin;
 
 final class App {
 
@@ -24,7 +24,7 @@ final class App {
 
 	public static function plugin(): Plugin {
 		if ( null === self::$plugin ) {
-			throw new \LogicException( 'Where to Buy Templates is not ready yet.' );
+			throw new \LogicException( 'PickShelf Templates is not ready yet.' );
 		}
 		return self::$plugin;
 	}

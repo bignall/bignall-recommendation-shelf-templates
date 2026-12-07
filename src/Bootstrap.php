@@ -2,23 +2,23 @@
 /**
  * Plugin definition: lifecycle handled by WP Foundation.
  *
- * @package WhereToBuyTemplates
+ * @package PickShelfTemplates
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyTemplates;
+namespace PickShelfTemplates;
 
-use WhereToBuyTemplates\Admin\TemplatesPage;
-use WhereToBuyTemplates\Vendor\Bignall\WPFoundation\Plugin;
-use WhereToBuyTemplates\Vendor\Bignall\WPFoundation\Support\Handlers\RemoteRegistrationHandler;
-use WhereToBuyTemplates\Vendor\Bignall\WPFoundation\Support\Support;
+use PickShelfTemplates\Admin\TemplatesPage;
+use PickShelfTemplates\Vendor\Bignall\WPFoundation\Plugin;
+use PickShelfTemplates\Vendor\Bignall\WPFoundation\Support\Handlers\RemoteRegistrationHandler;
+use PickShelfTemplates\Vendor\Bignall\WPFoundation\Support\Support;
 
 final class Bootstrap {
 
 	public const PREFIX       = 'wtbt';
-	public const CORE         = 'where-to-buy/where-to-buy.php';
-	public const CORE_VERSION = '0.5.0';
+	public const CORE         = 'pickshelf/pickshelf.php';
+	public const CORE_VERSION = '0.15.0';
 
 	public const SUPPORT_URL  = 'https://rbcreativesolutions.net/support/';
 	public const PRIVACY_URL  = 'https://rbcreativesolutions.net/privacy-policy/';
@@ -35,21 +35,22 @@ final class Bootstrap {
 			->registration(
 				new RemoteRegistrationHandler( self::REGISTER_URL ),
 				perks: array(
-					__( 'Priority email support', 'where-to-buy-templates' ),
-					__( 'Early access to new versions', 'where-to-buy-templates' ),
-					__( 'Tips for styling your templates', 'where-to-buy-templates' ),
+					__( 'Priority email support', 'pickshelf-templates' ),
+					__( 'Early access to new versions', 'pickshelf-templates' ),
+					__( 'Tips for styling your templates', 'pickshelf-templates' ),
 				),
 				privacyUrl: self::PRIVACY_URL,
 				confirmByEmail: true
 			)
-			->screens( 'wtb_item_page_' . TemplatesPage::SLUG )
+			->screens( 'pickshelf_item_page_' . TemplatesPage::SLUG )
 			// Not on WordPress.org yet, so no review link in the footer.
 			->reviewUrl( '' );
 	}
 
 	public static function plugin( string $file ): Plugin {
 		return Plugin::create( $file, self::PREFIX )
-			->requires( php: '8.1', wp: '6.7', plugins: array( self::CORE => 'Where to Buy' ) )
+			->requires( php: '8.1', wp: '6.7', plugins: array( self::CORE => 'PickShelf' ) )
+			->migration( '1.2.0', array( Etch\Installer::class, 'renameForPickShelf' ) )
 			->requirement( array( self::class, 'coreVersion' ) )
 			->options( array( Settings::OPTION => Settings::defaults() ) )
 			->deleteDataOnUninstall( true )
@@ -62,16 +63,16 @@ final class Bootstrap {
 			);
 	}
 
-	/** Where to Buy must be new enough to have the shortcodes the templates use. */
+	/** PickShelf must be new enough to have the shortcodes and post type the templates use. */
 	public static function coreVersion(): ?string {
-		if ( ! defined( 'WTB_FILE' ) ) {
+		if ( ! defined( 'PICKSHELF_FILE' ) ) {
 			return null; // Not active: the plugin requirement reports that.
 		}
-		$version = (string) get_file_data( WTB_FILE, array( 'Version' => 'Version' ) )['Version'];
+		$version = (string) get_file_data( PICKSHELF_FILE, array( 'Version' => 'Version' ) )['Version'];
 		if ( version_compare( $version, self::CORE_VERSION, '>=' ) ) {
 			return null;
 		}
 		/* translators: 1: required version, 2: installed version */
-		return sprintf( __( 'Where to Buy Templates needs Where to Buy %1$s or newer (you have %2$s).', 'where-to-buy-templates' ), self::CORE_VERSION, $version );
+		return sprintf( __( 'PickShelf Templates needs PickShelf %1$s or newer (you have %2$s).', 'pickshelf-templates' ), self::CORE_VERSION, $version );
 	}
 }

@@ -6,12 +6,12 @@
  * referenced by id; a Node holds selectors instead (".wtb-card"), which the installer swaps for
  * the ids the site's Etch gives them.
  *
- * @package WhereToBuyTemplates
+ * @package PickShelfTemplates
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyTemplates\Etch;
+namespace PickShelfTemplates\Etch;
 
 final class Node {
 

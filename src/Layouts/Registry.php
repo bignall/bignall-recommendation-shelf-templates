@@ -2,12 +2,12 @@
 /**
  * The layouts this add-on ships.
  *
- * @package WhereToBuyTemplates
+ * @package PickShelfTemplates
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyTemplates\Layouts;
+namespace PickShelfTemplates\Layouts;
 
 final class Registry {
 

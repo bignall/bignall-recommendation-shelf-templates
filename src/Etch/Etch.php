@@ -3,12 +3,12 @@
  * Talks to Etch through its own REST routes (called in-process), so the add-on doesn't depend on
  * how Etch stores things internally.
  *
- * @package WhereToBuyTemplates
+ * @package PickShelfTemplates
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyTemplates\Etch;
+namespace PickShelfTemplates\Etch;
 
 final class Etch {
 

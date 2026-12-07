@@ -2,12 +2,12 @@
 /**
  * Add-on settings: which Etch components are the site's header and footer.
  *
- * @package WhereToBuyTemplates
+ * @package PickShelfTemplates
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyTemplates;
+namespace PickShelfTemplates;
 
 final class Settings {
 

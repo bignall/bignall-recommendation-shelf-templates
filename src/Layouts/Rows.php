@@ -4,14 +4,14 @@
  * the item page opens with the photo and title on the brand colour, notes below.
  * (First built for rosinabignall.com.)
  *
- * @package WhereToBuyTemplates
+ * @package PickShelfTemplates
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyTemplates\Layouts;
+namespace PickShelfTemplates\Layouts;
 
-use WhereToBuyTemplates\Etch\Build as B;
+use PickShelfTemplates\Etch\Build as B;
 
 final class Rows extends Layout {
 
@@ -20,11 +20,11 @@ final class Rows extends Layout {
 	}
 
 	public function label(): string {
-		return __( 'Rows', 'where-to-buy-templates' );
+		return __( 'Rows', 'pickshelf-templates' );
 	}
 
 	public function description(): string {
-		return __( 'Bold and editorial. A heading band in a strong colour (your brand colour with Etch, your theme’s text colour in block themes), then one item per row with its photo, description and store buttons. The item page opens with a large photo and title on the same band.', 'where-to-buy-templates' );
+		return __( 'Bold and editorial. A heading band in a strong colour (your brand colour with Etch, your theme’s text colour in block themes), then one item per row with its photo, description and store buttons. The item page opens with a large photo and title on the same band.', 'pickshelf-templates' );
 	}
 
 	public function archive(): array {
@@ -55,7 +55,7 @@ final class Rows extends Layout {
 					array(
 						B::el( 'h2', 'wtb-row__title', array( B::textEl( 'a', null, '{item.title}', 'Title link', array( 'href' => '{item.permalink.relative}' ) ) ), array(), 'Title' ),
 						B::when( 'item.excerpt', 'If excerpt', array( B::textEl( 'p', 'wtb-row__excerpt', '{item.excerpt}', 'Excerpt' ) ) ),
-						B::el( 'div', 'wtb-row__buy', array( B::raw( '[where_to_buy_buttons id="{item.id}" notes="0"]', 'Store buttons' ) ), array(), 'Buy' ),
+						B::el( 'div', 'wtb-row__buy', array( B::raw( '[pickshelf_buttons id="{item.id}" notes="0"]', 'Store buttons' ) ), array(), 'Buy' ),
 					),
 					array(),
 					'Body'
@@ -74,15 +74,15 @@ final class Rows extends Layout {
 						'wtb-band__inner',
 						array(
 							B::textEl( 'h1', 'wtb-band__title', '{archive.title}', 'Title' ),
-							B::el( 'div', 'wtb-band__intro', array( B::raw( '[where_to_buy_intro]', 'Introduction' ) ), array(), 'Introduction' ),
-							B::el( 'div', 'wtb-band__disclosure', array( B::raw( '[where_to_buy_disclosure]', 'Disclosure' ) ), array(), 'Disclosure' ),
-							B::el( 'div', 'wtb-band__filters', array( B::raw( '[where_to_buy_categories]', 'Categories' ) ), array(), 'Categories' ),
+							B::el( 'div', 'wtb-band__intro', array( B::raw( '[pickshelf_intro]', 'Introduction' ) ), array(), 'Introduction' ),
+							B::el( 'div', 'wtb-band__disclosure', array( B::raw( '[pickshelf_disclosure]', 'Disclosure' ) ), array(), 'Disclosure' ),
+							B::el( 'div', 'wtb-band__filters', array( B::raw( '[pickshelf_categories]', 'Categories' ) ), array(), 'Categories' ),
 						),
 						array(),
 						'Heading'
 					),
 				),
-				'Where to Buy heading'
+				'PickShelf heading'
 			),
 			B::section(
 				'wtb-layout wtb-rows-list',
@@ -106,10 +106,10 @@ final class Rows extends Layout {
 								'div',
 								'wtb-feature__body',
 								array(
-									B::el( 'div', 'wtb-feature__back', array( B::raw( '[where_to_buy_back]', 'Back link' ) ), array(), 'Back' ),
+									B::el( 'div', 'wtb-feature__back', array( B::raw( '[pickshelf_back]', 'Back link' ) ), array(), 'Back' ),
 									B::textEl( 'h1', 'wtb-feature__title', '{this.title}', 'Title' ),
 									B::when( 'this.excerpt', 'If excerpt', array( B::textEl( 'p', 'wtb-feature__excerpt', '{this.excerpt}', 'Excerpt' ) ) ),
-									B::el( 'div', 'wtb-feature__buy', array( B::raw( '[where_to_buy_buttons]', 'Store buttons' ) ), array(), 'Buy' ),
+									B::el( 'div', 'wtb-feature__buy', array( B::raw( '[pickshelf_buttons]', 'Store buttons' ) ), array(), 'Buy' ),
 								),
 								array(),
 								'Body'
@@ -128,7 +128,7 @@ final class Rows extends Layout {
 						'div',
 						'wtb-notes__inner',
 						array(
-							B::textEl( 'p', 'wtb-notes__label', __( 'Notes', 'where-to-buy-templates' ), 'Label' ),
+							B::textEl( 'p', 'wtb-notes__label', __( 'Notes', 'pickshelf-templates' ), 'Label' ),
 							B::el( 'div', 'wtb-notes__content', array( B::content() ), array(), 'Content' ),
 						),
 						array(),
@@ -141,11 +141,11 @@ final class Rows extends Layout {
 	}
 
 	public function blockSingle(): string {
-		return \WhereToBuyTemplates\BlockTheme\Rows::single();
+		return \PickShelfTemplates\BlockTheme\Rows::single();
 	}
 
 	public function blockArchive(): string {
-		return \WhereToBuyTemplates\BlockTheme\Rows::archive();
+		return \PickShelfTemplates\BlockTheme\Rows::archive();
 	}
 
 	protected function ownStyles(): array {

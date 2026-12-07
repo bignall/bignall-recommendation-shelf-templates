@@ -2,16 +2,16 @@
 /**
  * Markup matches what Etch itself saves (samples copied from a live Etch site).
  *
- * @package WhereToBuyTemplates
+ * @package PickShelfTemplates
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyTemplates\Tests;
+namespace PickShelfTemplates\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WhereToBuyTemplates\Etch\Build as B;
-use WhereToBuyTemplates\Etch\Node;
+use PickShelfTemplates\Etch\Build as B;
+use PickShelfTemplates\Etch\Node;
 
 final class NodeTest extends TestCase {
 
@@ -36,8 +36,8 @@ final class NodeTest extends TestCase {
 
 	public function testRawHtmlEscapesQuotes(): void {
 		$this->assertSame(
-			'<!-- wp:etch/raw-html {"metadata":{"name":"Buttons"},"content":"[where_to_buy_buttons id=\u0022{item.id}\u0022]","unsafe":"true"} /-->',
-			B::raw( '[where_to_buy_buttons id="{item.id}"]', 'Buttons' )->serialize()
+			'<!-- wp:etch/raw-html {"metadata":{"name":"Buttons"},"content":"[pickshelf_buttons id=\u0022{item.id}\u0022]","unsafe":"true"} /-->',
+			B::raw( '[pickshelf_buttons id="{item.id}"]', 'Buttons' )->serialize()
 		);
 	}
 

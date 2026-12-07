@@ -2,15 +2,15 @@
 /**
  * Our block in Additional CSS is added, replaced and removed without touching the site's own CSS.
  *
- * @package WhereToBuyTemplates
+ * @package PickShelfTemplates
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyTemplates\Tests;
+namespace PickShelfTemplates\Tests;
 
 use PHPUnit\Framework\TestCase;
-use WhereToBuyTemplates\BlockTheme\Css;
+use PickShelfTemplates\BlockTheme\Css;
 
 final class CssTest extends TestCase {
 
@@ -35,5 +35,14 @@ final class CssTest extends TestCase {
 		$css = Css::source();
 		$this->assertStringNotContainsString( Css::START, $css );
 		$this->assertStringNotContainsString( '</', $css );
+	}
+
+	public function test_merge_replaces_a_block_from_before_the_rename(): void {
+		$old    = "body{color:red}\n\n/* Where to Buy Templates: start */\n.wtbt{gap:1rem}\n/* Where to Buy Templates: end */";
+		$merged = \PickShelfTemplates\BlockTheme\Css::merge( $old, '.wtbt{gap:2rem}' );
+		$this->assertStringNotContainsString( 'Where to Buy Templates', $merged );
+		$this->assertStringNotContainsString( 'gap:1rem', $merged );
+		$this->assertStringStartsWith( 'body{color:red}', $merged );
+		$this->assertSame( 1, substr_count( $merged, \PickShelfTemplates\BlockTheme\Css::START ) );
 	}
 }

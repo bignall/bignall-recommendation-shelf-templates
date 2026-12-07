@@ -10,12 +10,12 @@
  * Containers get gap: 0 because some ACSS setups add a gap between everything in a section,
  * which would stack on top of the layouts' own spacing and differ from site to site.
  *
- * @package WhereToBuyTemplates
+ * @package PickShelfTemplates
  */
 
 declare(strict_types=1);
 
-namespace WhereToBuyTemplates\Layouts;
+namespace PickShelfTemplates\Layouts;
 
 final class Tokens {
 

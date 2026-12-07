@@ -1,5 +1,5 @@
 /*
- * Where to Buy Templates: Grid and Rows for block themes.
+ * PickShelf Templates: Grid and Rows for block themes.
  *
  * Installing copies this CSS into the theme's Additional CSS (Appearance → Editor → Styles →
  * Additional CSS), between start and end markers, so the templates keep their look without the
@@ -31,7 +31,7 @@
 
 .wtbt :where(h1, h2) { text-wrap: balance; }
 
-/* The store buttons from Where to Buy, in the theme's colours (set on the box, where Where to
+/* The store buttons from PickShelf, in the theme's colours (set on the box, where Where to
    Buy sets its own defaults). */
 .wtbt .wtb-box {
 	--wtb-ink: var(--wtbt-contrast);
