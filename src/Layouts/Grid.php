@@ -4,14 +4,14 @@
  * has the photo on a tinted panel beside the title and filled store buttons.
  * (First built for rbcreativesolutions.net.)
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates\Layouts;
+namespace BignallRSTemplates\Layouts;
 
-use PickShelfTemplates\Etch\Build as B;
+use BignallRSTemplates\Etch\Build as B;
 
 final class Grid extends Layout {
 
@@ -20,11 +20,11 @@ final class Grid extends Layout {
 	}
 
 	public function label(): string {
-		return __( 'Grid', 'pickshelf-templates' );
+		return __( 'Grid', 'bignall-recommendation-shelf-templates' );
 	}
 
 	public function description(): string {
-		return __( 'Light and airy. Items as cards in a grid, with category links. The item page puts the photo on a soft panel beside the title, with filled store buttons.', 'pickshelf-templates' );
+		return __( 'Light and airy. Items as cards in a grid, with category links. The item page puts the photo on a soft panel beside the title, with filled store buttons.', 'bignall-recommendation-shelf-templates' );
 	}
 
 	public function archive(): array {
@@ -51,7 +51,7 @@ final class Grid extends Layout {
 				),
 				B::el( 'h2', 'wtb-card__title', array( B::textEl( 'a', 'wtb-card__title-link', '{item.title}', 'Title link', array( 'href' => '{item.permalink.relative}' ) ) ), array(), 'Title' ),
 				B::when( 'item.excerpt', 'If excerpt', array( B::textEl( 'p', 'wtb-card__text', '{item.excerpt}', 'Excerpt' ) ) ),
-				B::el( 'div', 'wtb-buy-filled wtb-card__buy', array( B::raw( '[pickshelf_buttons id="{item.id}" heading="" notes="0"]', 'Store buttons' ) ), array(), 'Buy' ),
+				B::el( 'div', 'wtb-buy-filled wtb-card__buy', array( B::raw( '[bignall_rs_buttons id="{item.id}" heading="" notes="0"]', 'Store buttons' ) ), array(), 'Buy' ),
 			),
 			array(),
 			'Card'
@@ -62,15 +62,15 @@ final class Grid extends Layout {
 				'wtb-layout wtb-hero',
 				array(
 					B::textEl( 'h1', 'wtb-hero__title', '{archive.title}', 'Title' ),
-					B::el( 'div', 'wtb-hero__intro', array( B::raw( '[pickshelf_intro]', 'Introduction' ) ), array(), 'Introduction' ),
-					B::el( 'div', 'wtb-hero__disclosure', array( B::raw( '[pickshelf_disclosure]', 'Disclosure' ) ), array(), 'Disclosure' ),
+					B::el( 'div', 'wtb-hero__intro', array( B::raw( '[bignall_rs_intro]', 'Introduction' ) ), array(), 'Introduction' ),
+					B::el( 'div', 'wtb-hero__disclosure', array( B::raw( '[bignall_rs_disclosure]', 'Disclosure' ) ), array(), 'Disclosure' ),
 				),
-				'PickShelf heading'
+				'Recommendation Shelf heading'
 			),
 			B::section(
 				'wtb-layout wtb-cards',
 				array(
-					B::el( 'div', 'wtb-cards__filters', array( B::raw( '[pickshelf_categories]', 'Categories' ) ), array(), 'Categories' ),
+					B::el( 'div', 'wtb-cards__filters', array( B::raw( '[bignall_rs_categories]', 'Categories' ) ), array(), 'Categories' ),
 					B::el( 'ul', 'wtb-grid', array( B::loop( 'etch_main_query', 'item', array( '$count' => 24 ), array( $card ), 'Items' ) ), array(), 'Grid' ),
 				),
 				'Items'
@@ -92,10 +92,10 @@ final class Grid extends Layout {
 								'div',
 								'wtb-single__body',
 								array(
-									B::el( 'div', 'wtb-single__back', array( B::raw( '[pickshelf_back]', 'Back link' ) ), array(), 'Back' ),
+									B::el( 'div', 'wtb-single__back', array( B::raw( '[bignall_rs_back]', 'Back link' ) ), array(), 'Back' ),
 									B::textEl( 'h1', 'wtb-single__title', '{this.title}', 'Title' ),
 									B::when( 'this.excerpt', 'If excerpt', array( B::textEl( 'p', 'wtb-single__excerpt', '{this.excerpt}', 'Excerpt' ) ) ),
-									B::el( 'div', 'wtb-buy-filled wtb-single__buy', array( B::raw( '[pickshelf_buttons]', 'Store buttons' ) ), array(), 'Buy' ),
+									B::el( 'div', 'wtb-buy-filled wtb-single__buy', array( B::raw( '[bignall_rs_buttons]', 'Store buttons' ) ), array(), 'Buy' ),
 									B::el( 'div', 'wtb-single__notes', array( B::content() ), array(), 'Notes' ),
 								),
 								array(),
@@ -112,11 +112,11 @@ final class Grid extends Layout {
 	}
 
 	public function blockSingle(): string {
-		return \PickShelfTemplates\BlockTheme\Grid::single();
+		return \BignallRSTemplates\BlockTheme\Grid::single();
 	}
 
 	public function blockArchive(): string {
-		return \PickShelfTemplates\BlockTheme\Grid::archive();
+		return \BignallRSTemplates\BlockTheme\Grid::archive();
 	}
 
 	protected function ownStyles(): array {

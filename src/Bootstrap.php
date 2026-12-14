@@ -2,22 +2,22 @@
 /**
  * Plugin definition: lifecycle handled by WP Foundation.
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates;
+namespace BignallRSTemplates;
 
-use PickShelfTemplates\Admin\TemplatesPage;
-use PickShelfTemplates\Vendor\Bignall\WPFoundation\Plugin;
-use PickShelfTemplates\Vendor\Bignall\WPFoundation\Support\Handlers\RemoteRegistrationHandler;
-use PickShelfTemplates\Vendor\Bignall\WPFoundation\Support\Support;
+use BignallRSTemplates\Admin\TemplatesPage;
+use BignallRSTemplates\Vendor\Bignall\WPFoundation\Plugin;
+use BignallRSTemplates\Vendor\Bignall\WPFoundation\Support\Handlers\RemoteRegistrationHandler;
+use BignallRSTemplates\Vendor\Bignall\WPFoundation\Support\Support;
 
 final class Bootstrap {
 
 	public const PREFIX       = 'wtbt';
-	public const CORE         = 'pickshelf/pickshelf.php';
+	public const CORE         = 'bignall-recommendation-shelf/bignall-recommendation-shelf.php';
 	public const CORE_VERSION = '0.15.0';
 
 	public const SUPPORT_URL  = 'https://rbcreativesolutions.net/support/';
@@ -35,22 +35,22 @@ final class Bootstrap {
 			->registration(
 				new RemoteRegistrationHandler( self::REGISTER_URL ),
 				perks: array(
-					__( 'Priority email support', 'pickshelf-templates' ),
-					__( 'Early access to new versions', 'pickshelf-templates' ),
-					__( 'Tips for styling your templates', 'pickshelf-templates' ),
+					__( 'Priority email support', 'bignall-recommendation-shelf-templates' ),
+					__( 'Early access to new versions', 'bignall-recommendation-shelf-templates' ),
+					__( 'Tips for styling your templates', 'bignall-recommendation-shelf-templates' ),
 				),
 				privacyUrl: self::PRIVACY_URL,
 				confirmByEmail: true
 			)
-			->screens( 'pickshelf_item_page_' . TemplatesPage::SLUG )
+			->screens( 'bignall_rs_item_page_' . TemplatesPage::SLUG )
 			// Not on WordPress.org yet, so no review link in the footer.
 			->reviewUrl( '' );
 	}
 
 	public static function plugin( string $file ): Plugin {
 		return Plugin::create( $file, self::PREFIX )
-			->requires( php: '8.1', wp: '6.7', plugins: array( self::CORE => 'PickShelf' ) )
-			->migration( '1.2.0', array( Etch\Installer::class, 'renameForPickShelf' ) )
+			->requires( php: '8.1', wp: '6.7', plugins: array( self::CORE => 'Bignall Recommendation Shelf' ) )
+			->migration( '1.2.0', array( Etch\Installer::class, 'renameForRecommendationShelf' ) )
 			->requirement( array( self::class, 'coreVersion' ) )
 			->options( array( Settings::OPTION => Settings::defaults() ) )
 			->deleteDataOnUninstall( true )
@@ -63,16 +63,16 @@ final class Bootstrap {
 			);
 	}
 
-	/** PickShelf must be new enough to have the shortcodes and post type the templates use. */
+	/** Recommendation Shelf must be new enough to have the shortcodes and post type the templates use. */
 	public static function coreVersion(): ?string {
-		if ( ! defined( 'PICKSHELF_FILE' ) ) {
+		if ( ! defined( 'BIGNALL_RS_FILE' ) ) {
 			return null; // Not active: the plugin requirement reports that.
 		}
-		$version = (string) get_file_data( PICKSHELF_FILE, array( 'Version' => 'Version' ) )['Version'];
+		$version = (string) get_file_data( BIGNALL_RS_FILE, array( 'Version' => 'Version' ) )['Version'];
 		if ( version_compare( $version, self::CORE_VERSION, '>=' ) ) {
 			return null;
 		}
 		/* translators: 1: required version, 2: installed version */
-		return sprintf( __( 'PickShelf Templates needs PickShelf %1$s or newer (you have %2$s).', 'pickshelf-templates' ), self::CORE_VERSION, $version );
+		return sprintf( __( 'Recommendation Shelf Templates needs Recommendation Shelf %1$s or newer (you have %2$s).', 'bignall-recommendation-shelf-templates' ), self::CORE_VERSION, $version );
 	}
 }

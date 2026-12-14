@@ -3,12 +3,12 @@
  * Shorthand for building Etch block trees. Every class name on an element is also listed as a
  * style selector (".name"), which the installer maps to the layout's Etch styles.
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates\Etch;
+namespace BignallRSTemplates\Etch;
 
 final class Build {
 
@@ -75,7 +75,7 @@ final class Build {
 		);
 	}
 
-	/** Raw HTML, used for PickShelf's shortcodes (Etch runs shortcodes in it). */
+	/** Raw HTML, used for Recommendation Shelf's shortcodes (Etch runs shortcodes in it). */
 	public static function raw( string $content, string $name ): Node {
 		return new Node(
 			'etch/raw-html',

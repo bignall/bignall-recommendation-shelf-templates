@@ -1,19 +1,19 @@
 <?php
 /**
- * Plugin Name:       PickShelf Templates
- * Plugin URI:        https://rbcreativesolutions.net/pickshelf-templates/
- * Description:       Ready-made templates for PickShelf: an item page and a list page in two layouts, for Etch or any block theme.
+ * Plugin Name:       Bignall Recommendation Shelf Templates
+ * Plugin URI:        https://rbcreativesolutions.net/bignall-recommendation-shelf-templates/
+ * Description:       Ready-made templates for Recommendation Shelf: an item page and a list page in two layouts, for Etch or any block theme.
  * Version:           1.2.0
  * Requires at least: 6.7
  * Requires PHP:      8.1
- * Requires Plugins:  pickshelf
+ * Requires Plugins:  bignall-recommendation-shelf
  * Author:            RB Creative Solutions
  * Author URI:        https://rbcreativesolutions.net/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       pickshelf-templates
+ * Text Domain:       bignall-recommendation-shelf-templates
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -23,15 +23,15 @@ if ( version_compare( PHP_VERSION, '8.1', '<' ) ) {
 	add_action(
 		'admin_notices',
 		function () {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'PickShelf Templates requires PHP 8.1 or newer.', 'pickshelf-templates' ) . '</p></div>';
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Recommendation Shelf Templates requires PHP 8.1 or newer.', 'bignall-recommendation-shelf-templates' ) . '</p></div>';
 		}
 	);
 	return;
 }
 
 // The same add-on from before it was renamed (Where to Buy Templates) uses the same settings, so
-// PickShelf Templates turns it off and takes over.
-$pickshelf_templates_off = function () {
+// Recommendation Shelf Templates turns it off and takes over.
+$bignall_rs_templates_off = function () {
 	$old = 'where-to-buy-templates/where-to-buy-templates.php';
 	if ( ! current_user_can( 'activate_plugins' ) ) {
 		return;
@@ -43,21 +43,21 @@ $pickshelf_templates_off = function () {
 		deactivate_plugins( $old, true );
 	}
 };
-register_activation_hook( __FILE__, $pickshelf_templates_off );
-add_action( 'admin_init', $pickshelf_templates_off );
+register_activation_hook( __FILE__, $bignall_rs_templates_off );
+add_action( 'admin_init', $bignall_rs_templates_off );
 
 // The old copy may already have loaded its classes in this request: let it finish, it is turned
 // off above.
-if ( class_exists( 'WhereToBuyTemplates\\Bootstrap', false ) || defined( 'PICKSHELF_TEMPLATES_FILE' ) ) {
+if ( class_exists( 'WhereToBuyTemplates\\Bootstrap', false ) || defined( 'BIGNALL_RS_TEMPLATES_FILE' ) ) {
 	return;
 }
-define( 'PICKSHELF_TEMPLATES_FILE', __FILE__ );
+define( 'BIGNALL_RS_TEMPLATES_FILE', __FILE__ );
 
 if ( ! file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 	add_action(
 		'admin_notices',
 		function () {
-			echo '<div class="notice notice-error"><p>' . esc_html__( 'PickShelf Templates is missing its dependencies. Run "composer install" in the plugin folder, or install a release zip.', 'pickshelf-templates' ) . '</p></div>';
+			echo '<div class="notice notice-error"><p>' . esc_html__( 'Recommendation Shelf Templates is missing its dependencies. Run "composer install" in the plugin folder, or install a release zip.', 'bignall-recommendation-shelf-templates' ) . '</p></div>';
 		}
 	);
 	return;
@@ -68,4 +68,4 @@ if ( file_exists( __DIR__ . '/vendor-prefixed/autoload.php' ) ) {
 }
 require_once __DIR__ . '/vendor/autoload.php';
 
-PickShelfTemplates\Bootstrap::plugin( __FILE__ )->boot();
+BignallRSTemplates\Bootstrap::plugin( __FILE__ )->boot();

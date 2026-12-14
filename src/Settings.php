@@ -2,12 +2,12 @@
 /**
  * Add-on settings: which Etch components are the site's header and footer.
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates;
+namespace BignallRSTemplates;
 
 final class Settings {
 

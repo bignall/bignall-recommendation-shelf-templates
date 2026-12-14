@@ -2,12 +2,12 @@
 /**
  * The layouts this add-on ships.
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates\Layouts;
+namespace BignallRSTemplates\Layouts;
 
 final class Registry {
 

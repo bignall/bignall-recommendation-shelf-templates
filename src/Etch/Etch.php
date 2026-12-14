@@ -3,12 +3,12 @@
  * Talks to Etch through its own REST routes (called in-process), so the add-on doesn't depend on
  * how Etch stores things internally.
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates\Etch;
+namespace BignallRSTemplates\Etch;
 
 final class Etch {
 

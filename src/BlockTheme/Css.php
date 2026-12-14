@@ -7,19 +7,19 @@
  * Our CSS sits between two marker comments, so installing again replaces it and putting the
  * templates back removes it, without touching anything else in Additional CSS.
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates\BlockTheme;
+namespace BignallRSTemplates\BlockTheme;
 
 final class Css {
 
-	public const START = '/* PickShelf Templates: start */';
-	public const END   = '/* PickShelf Templates: end */';
+	public const START = '/* Recommendation Shelf Templates: start */';
+	public const END   = '/* Recommendation Shelf Templates: end */';
 
-	/** The markers from before the rename to PickShelf Templates, so an old block is replaced too. */
+	/** The markers from before the rename to Recommendation Shelf Templates, so an old block is replaced too. */
 	private const OLD = array( '/* Where to Buy Templates: start */', '/* Where to Buy Templates: end */' );
 
 	/** The layouts' stylesheet, as shipped. */
@@ -60,7 +60,7 @@ final class Css {
 	private static function post(): array {
 		$post = \WP_Theme_JSON_Resolver::get_user_data_from_wp_global_styles( wp_get_theme(), true );
 		if ( empty( $post['ID'] ) ) {
-			throw new \RuntimeException( __( 'The theme’s styles could not be found.', 'pickshelf-templates' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output; shown escaped where caught.
+			throw new \RuntimeException( __( 'The theme’s styles could not be found.', 'bignall-recommendation-shelf-templates' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.ExceptionNotEscaped -- not output; shown escaped where caught.
 		}
 		return array(
 			'ID'           => (int) $post['ID'],

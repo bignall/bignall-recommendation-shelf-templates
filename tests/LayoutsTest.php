@@ -2,18 +2,18 @@
 /**
  * Every layout is complete and carries nothing from the sites it was first built for.
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates\Tests;
+namespace BignallRSTemplates\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use PickShelfTemplates\Etch\Node;
-use PickShelfTemplates\Layouts\Layout;
-use PickShelfTemplates\Layouts\Registry;
+use BignallRSTemplates\Etch\Node;
+use BignallRSTemplates\Layouts\Layout;
+use BignallRSTemplates\Layouts\Registry;
 
 final class LayoutsTest extends TestCase {
 
@@ -62,9 +62,9 @@ final class LayoutsTest extends TestCase {
 	public function testUsesCoreShortcodes( Layout $layout ): void {
 		$single  = Node::serializeAll( $layout->single() );
 		$archive = Node::serializeAll( $layout->archive() );
-		$this->assertStringContainsString( '[pickshelf_buttons]', $single );
+		$this->assertStringContainsString( '[bignall_rs_buttons]', $single );
 		$this->assertStringContainsString( 'wp:post-content', $single );
-		$this->assertStringContainsString( '[pickshelf_disclosure]', $archive );
+		$this->assertStringContainsString( '[bignall_rs_disclosure]', $archive );
 		$this->assertStringContainsString( 'id=\u0022{item.id}\u0022', $archive );
 		$this->assertStringContainsString( '"loopId":"etch_main_query"', $archive );
 	}

@@ -3,12 +3,12 @@
  * Rows for block themes: a bold heading band in the theme's contrast colour, then one item per
  * row with its photo, description and store buttons; the item page opens on the same band.
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates\BlockTheme;
+namespace BignallRSTemplates\BlockTheme;
 
 final class Rows {
 
@@ -37,7 +37,7 @@ final class Rows {
 <!-- wp:column {"width":"60%","className":"wtbt-feature__body"} -->
 <div class="wp-block-column wtbt-feature__body" style="flex-basis:60%">
 HTML
-			. Page::group( 'wtbt-back', Page::shortcode( '[pickshelf_back]' ) ) . "\n\n"
+			. Page::group( 'wtbt-back', Page::shortcode( '[bignall_rs_back]' ) ) . "\n\n"
 			. '<!-- wp:post-title {"level":1,"className":"wtbt-feature__title"} /-->' . "\n\n"
 			. '<!-- wp:post-excerpt {"className":"wtbt-feature__excerpt"} /-->' . "\n\n"
 			. Page::buttons( 'wtbt-feature__buy' )

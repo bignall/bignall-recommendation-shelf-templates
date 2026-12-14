@@ -3,20 +3,20 @@
  * Puts a layout's templates into the site: Etch blocks and Etch styles when Etch is active,
  * otherwise core blocks for the active block theme.
  *
- * Templates are saved as the theme's own single-pickshelf_item / archive-pickshelf_item templates, which is
+ * Templates are saved as the theme's own single-bignall_rs_item / archive-bignall_rs_item templates, which is
  * where both Etch and the Site Editor keep the templates they edit. A template the site already has is backed up first
  * (and WordPress keeps a revision), so it can be put back.
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates\Etch;
+namespace BignallRSTemplates\Etch;
 
-use PickShelfTemplates\BlockTheme\Css;
-use PickShelfTemplates\Layouts\Layout;
-use PickShelfTemplates\Settings;
+use BignallRSTemplates\BlockTheme\Css;
+use BignallRSTemplates\Layouts\Layout;
+use BignallRSTemplates\Settings;
 
 final class Installer {
 
@@ -24,8 +24,8 @@ final class Installer {
 
 	/** Template slug => Layout method that builds it. */
 	public const TEMPLATES = array(
-		'single-pickshelf_item'  => 'single',
-		'archive-pickshelf_item' => 'archive',
+		'single-bignall_rs_item'  => 'single',
+		'archive-bignall_rs_item' => 'archive',
 	);
 
 	/**
@@ -116,23 +116,23 @@ final class Installer {
 	}
 
 	/**
-	 * Migration for 1.2.0: Where to Buy became PickShelf, so the template slugs, the post type and
-	 * the shortcodes in the saved backups take the new names (PickShelf renames the templates).
+	 * Migration for 1.2.0: Where to Buy became Recommendation Shelf, so the template slugs, the post type and
+	 * the shortcodes in the saved backups take the new names (Recommendation Shelf renames the templates).
 	 */
-	public static function renameForPickShelf(): void {
+	public static function renameForRecommendationShelf(): void {
 		$saved = get_option( self::BACKUPS );
 		if ( ! is_array( $saved ) || empty( $saved['templates'] ) || ! is_array( $saved['templates'] ) ) {
 			return;
 		}
 		$names     = array(
-			'<!-- wp:where-to-buy/' => '<!-- wp:pickshelf/',
-			'[where_to_buy_'        => '[pickshelf_',
-			'wtb_item_category'     => 'pickshelf_category',
-			'wtb_item'              => 'pickshelf_item',
+			'<!-- wp:where-to-buy/' => '<!-- wp:bignall-recommendation-shelf/',
+			'[where_to_buy_'        => '[bignall_rs_',
+			'wtb_item_category'     => 'bignall_rs_category',
+			'wtb_item'              => 'bignall_rs_item',
 		);
 		$templates = array();
 		foreach ( $saved['templates'] as $key => $backup ) {
-			$key = str_replace( array( '//single-wtb_item', '//archive-wtb_item' ), array( '//single-pickshelf_item', '//archive-pickshelf_item' ), (string) $key );
+			$key = str_replace( array( '//single-wtb_item', '//archive-wtb_item' ), array( '//single-bignall_rs_item', '//archive-bignall_rs_item' ), (string) $key );
 			if ( is_array( $backup ) && is_string( $backup['content'] ?? null ) ) {
 				$backup['content'] = strtr( $backup['content'], $names );
 			}
@@ -206,8 +206,8 @@ final class Installer {
 
 	private static function save( string $slug, string $content, ?\WP_Post $existing ): void {
 		$titles = array(
-			'single-pickshelf_item'  => __( 'PickShelf item', 'pickshelf-templates' ),
-			'archive-pickshelf_item' => __( 'PickShelf list', 'pickshelf-templates' ),
+			'single-bignall_rs_item'  => __( 'Recommendation Shelf item', 'bignall-recommendation-shelf-templates' ),
+			'archive-bignall_rs_item' => __( 'Recommendation Shelf list', 'bignall-recommendation-shelf-templates' ),
 		);
 		if ( $existing ) {
 			$result = wp_update_post(

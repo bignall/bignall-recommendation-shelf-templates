@@ -3,12 +3,12 @@
  * Grid for block themes: a soft heading panel, cards in a three-column grid with the photo on a
  * tinted panel; the item page puts the photo beside the title and store buttons.
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates\BlockTheme;
+namespace BignallRSTemplates\BlockTheme;
 
 final class Grid {
 
@@ -34,7 +34,7 @@ final class Grid {
 <!-- wp:column {"width":"58%","className":"wtbt-single__body"} -->
 <div class="wp-block-column wtbt-single__body" style="flex-basis:58%">
 HTML
-			. Page::group( 'wtbt-back', Page::shortcode( '[pickshelf_back]' ) ) . "\n\n"
+			. Page::group( 'wtbt-back', Page::shortcode( '[bignall_rs_back]' ) ) . "\n\n"
 			. '<!-- wp:post-title {"level":1,"className":"wtbt-single__title"} /-->' . "\n\n"
 			. '<!-- wp:post-excerpt {"className":"wtbt-single__excerpt"} /-->' . "\n\n"
 			. Page::buttons( 'wtbt-single__buy' )

@@ -4,12 +4,12 @@
  * and stay editable in the Site Editor. Styling lives in assets/block-layouts.css and takes the
  * theme's colours, fonts and spacing from its theme.json presets.
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates\BlockTheme;
+namespace BignallRSTemplates\BlockTheme;
 
 final class Page {
 
@@ -65,21 +65,21 @@ final class Page {
 <!-- wp:paragraph -->
 <p>
 HTML
-			. esc_html__( 'Nothing here yet.', 'pickshelf-templates' ) . "</p>\n<!-- /wp:paragraph -->\n<!-- /wp:query-no-results -->";
+			. esc_html__( 'Nothing here yet.', 'bignall-recommendation-shelf-templates' ) . "</p>\n<!-- /wp:paragraph -->\n<!-- /wp:query-no-results -->";
 	}
 
 	/** The list page heading: title, category description, introduction, disclosure, categories. */
 	public static function listHeading(): string {
 		return '<!-- wp:query-title {"type":"archive","showPrefix":false,"className":"wtbt-head__title"} /-->' . "\n\n"
 			. '<!-- wp:term-description {"className":"wtbt-head__intro"} /-->' . "\n\n"
-			. self::group( 'wtbt-head__intro', self::shortcode( '[pickshelf_intro]' ) ) . "\n\n"
-			. self::group( 'wtbt-head__disclosure', self::shortcode( '[pickshelf_disclosure]' ) ) . "\n\n"
-			. self::group( 'wtbt-head__categories', self::shortcode( '[pickshelf_categories]' ) );
+			. self::group( 'wtbt-head__intro', self::shortcode( '[bignall_rs_intro]' ) ) . "\n\n"
+			. self::group( 'wtbt-head__disclosure', self::shortcode( '[bignall_rs_disclosure]' ) ) . "\n\n"
+			. self::group( 'wtbt-head__categories', self::shortcode( '[bignall_rs_categories]' ) );
 	}
 
 	/** The Query Loop for the list page, inheriting the page's query. */
 	public static function query( string $class, string $template_layout, string $item ): string {
-		return '<!-- wp:query {"queryId":1,"query":{"perPage":24,"pages":0,"offset":0,"postType":"pickshelf_item","order":"desc","orderBy":"date","inherit":true},"align":"wide","className":"' . $class . '"} -->' . "\n"
+		return '<!-- wp:query {"queryId":1,"query":{"perPage":24,"pages":0,"offset":0,"postType":"bignall_rs_item","order":"desc","orderBy":"date","inherit":true},"align":"wide","className":"' . $class . '"} -->' . "\n"
 			. '<div class="wp-block-query alignwide ' . $class . '"><!-- wp:post-template ' . $template_layout . " -->\n"
 			. $item . "\n"
 			. "<!-- /wp:post-template -->\n\n"
@@ -96,7 +96,7 @@ HTML
 		if ( ! $notes ) {
 			$attrs['showNotes'] = false;
 		}
-		$block = '<!-- wp:pickshelf/buttons ' . ( $attrs ? wp_json_encode( $attrs ) . ' ' : '' ) . '/-->';
+		$block = '<!-- wp:bignall-recommendation-shelf/buttons ' . ( $attrs ? wp_json_encode( $attrs ) . ' ' : '' ) . '/-->';
 		return self::group( $class, $block );
 	}
 }

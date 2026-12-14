@@ -3,14 +3,14 @@
  * A layout: a design for the item page and the list page, built two ways: as Etch blocks with
  * Etch styles, and as core blocks for any block theme (styled by assets/block-layouts.css).
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates\Layouts;
+namespace BignallRSTemplates\Layouts;
 
-use PickShelfTemplates\Etch\Node;
+use BignallRSTemplates\Etch\Node;
 
 abstract class Layout {
 

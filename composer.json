@@ -1,6 +1,6 @@
 {
-	"name": "arbe/pickshelf-templates",
-	"description": "Free add-on for PickShelf: ready-made Etch and block theme templates.",
+	"name": "arbe/bignall-recommendation-shelf-templates",
+	"description": "Free add-on for Recommendation Shelf: ready-made Etch and block theme templates.",
 	"type": "wordpress-plugin",
 	"license": "GPL-2.0-or-later",
 	"require": {
@@ -13,14 +13,14 @@
 	},
 	"autoload": {
 		"psr-4": {
-			"PickShelfTemplates\\": "src/"
+			"BignallRSTemplates\\": "src/"
 		}
 	},
 	"extra": {
 		"strauss": {
 			"target_directory": "vendor-prefixed",
-			"namespace_prefix": "PickShelfTemplates\\Vendor\\",
-			"classmap_prefix": "PickShelfTemplates_Vendor_",
+			"namespace_prefix": "BignallRSTemplates\\Vendor\\",
+			"classmap_prefix": "BignallRSTemplates_Vendor_",
 			"packages": [
 				"bignall/wp-foundation"
 			],

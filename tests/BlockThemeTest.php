@@ -2,16 +2,16 @@
 /**
  * The block-theme layouts are well-formed core-block templates, and every class they use is styled.
  *
- * @package PickShelfTemplates
+ * @package BignallRSTemplates
  */
 
 declare(strict_types=1);
 
-namespace PickShelfTemplates\Tests;
+namespace BignallRSTemplates\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use PickShelfTemplates\Layouts\Registry;
+use BignallRSTemplates\Layouts\Registry;
 
 final class BlockThemeTest extends TestCase {
 
@@ -50,7 +50,7 @@ final class BlockThemeTest extends TestCase {
 	public function testThemeHeaderFooterAndButtons( string $html ): void {
 		$this->assertStringStartsWith( '<!-- wp:template-part {"slug":"header"', $html );
 		$this->assertStringEndsWith( '<!-- wp:template-part {"slug":"footer","tagName":"footer"} /-->', $html );
-		$this->assertStringContainsString( '<!-- wp:pickshelf/buttons', $html );
+		$this->assertStringContainsString( '<!-- wp:bignall-recommendation-shelf/buttons', $html );
 		$this->assertStringNotContainsStringIgnoringCase( 'etch', $html );
 	}
 
