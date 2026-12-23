@@ -4,7 +4,7 @@ Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: bignall-recommendation-shelf
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,9 @@ The Templates page has an optional registration form. Only if you submit it, you
 Requires Recommendation Shelf 0.15.0 or newer, and either Etch or a block theme.
 
 == Changelog ==
+
+= 1.2.1 =
+* Fixed: when Recommendation Shelf was too old, sites that show debug messages printed a notice on every page, which could stop redirects such as cloaked links from working.
 
 = 1.2.0 =
 * Where to Buy Templates is now Recommendation Shelf Templates, for Recommendation Shelf (formerly Where to Buy). It needs Recommendation Shelf 0.15.0 or newer.

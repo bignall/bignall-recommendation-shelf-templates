@@ -63,7 +63,12 @@ final class Bootstrap {
 			);
 	}
 
-	/** Recommendation Shelf must be new enough to have the shortcodes and post type the templates use. */
+	/**
+	 * Recommendation Shelf must be new enough to have the shortcodes and post type the templates use.
+	 *
+	 * Not translated: this is checked before init, and loading translations that early makes
+	 * WordPress print a notice on sites that show debug messages, which stops redirects.
+	 */
 	public static function coreVersion(): ?string {
 		if ( ! defined( 'BIGNALL_RS_FILE' ) ) {
 			return null; // Not active: the plugin requirement reports that.
@@ -72,7 +77,6 @@ final class Bootstrap {
 		if ( version_compare( $version, self::CORE_VERSION, '>=' ) ) {
 			return null;
 		}
-		/* translators: 1: required version, 2: installed version */
-		return sprintf( __( 'Recommendation Shelf Templates needs Recommendation Shelf %1$s or newer (you have %2$s).', 'bignall-recommendation-shelf-templates' ), self::CORE_VERSION, $version );
+		return sprintf( 'Recommendation Shelf Templates needs Recommendation Shelf %1$s or newer (you have %2$s).', self::CORE_VERSION, $version );
 	}
 }
