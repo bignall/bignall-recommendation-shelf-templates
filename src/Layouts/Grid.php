@@ -27,8 +27,9 @@ final class Grid extends Layout {
 		return __( 'Light and airy. Items as cards in a grid, with category links. The item page puts the photo on a soft panel beside the title, with filled store buttons.', 'bignall-recommendation-shelf-templates' );
 	}
 
-	public function archive(): array {
-		$card = B::el(
+	/** One item as a card. */
+	private static function card( string $heading ): \BignallRSTemplates\Etch\Node {
+		return B::el(
 			'li',
 			'wtb-card',
 			array(
@@ -49,14 +50,21 @@ final class Grid extends Layout {
 						),
 					)
 				),
-				B::el( 'h2', 'wtb-card__title', array( B::textEl( 'a', 'wtb-card__title-link', '{item.title}', 'Title link', array( 'href' => '{item.permalink.relative}' ) ) ), array(), 'Title' ),
+				B::el( $heading, 'wtb-card__title', array( B::textEl( 'a', 'wtb-card__title-link', '{item.title}', 'Title link', array( 'href' => '{item.permalink.relative}' ) ) ), array(), 'Title' ),
 				B::when( 'item.excerpt', 'If excerpt', array( B::textEl( 'p', 'wtb-card__text', '{item.excerpt}', 'Excerpt' ) ) ),
 				B::el( 'div', 'wtb-buy-filled wtb-card__buy', array( B::raw( '[bignall_rs_buttons id="{item.id}" heading="" notes="0"]', 'Store buttons' ) ), array(), 'Buy' ),
 			),
 			array(),
 			'Card'
 		);
+	}
 
+	/** The page's items as a grid of cards. */
+	private static function cards( string $heading ): \BignallRSTemplates\Etch\Node {
+		return B::el( 'ul', 'wtb-grid', array( B::loop( 'etch_main_query', 'item', array( '$count' => 24 ), array( self::card( $heading ) ), 'Items' ) ), array(), 'Grid' );
+	}
+
+	public function archive(): array {
 		return array(
 			B::section(
 				'wtb-layout wtb-hero',
@@ -71,7 +79,35 @@ final class Grid extends Layout {
 				'wtb-layout wtb-cards',
 				array(
 					B::el( 'div', 'wtb-cards__filters', array( B::raw( '[bignall_rs_categories]', 'Categories' ) ), array(), 'Categories' ),
-					B::el( 'ul', 'wtb-grid', array( B::loop( 'etch_main_query', 'item', array( '$count' => 24 ), array( $card ), 'Items' ) ), array(), 'Grid' ),
+					self::cards( 'h2' ),
+				),
+				'Items'
+			),
+		);
+	}
+
+	public function store(): array {
+		return array(
+			B::section(
+				'wtb-layout wtb-hero',
+				array(
+					B::el( 'div', 'wtb-single__back wtb-hero__back', array( B::raw( '[bignall_rs_back]', 'Back link' ) ), array(), 'Back' ),
+					B::textEl( 'h1', 'wtb-hero__title', '{archive.title}', 'Title' ),
+					B::el( 'div', 'wtb-hero__disclosure', array( B::raw( '[bignall_rs_disclosure]', 'Disclosure' ) ), array(), 'Disclosure' ),
+					B::el( 'div', 'wtb-hero__store', array( B::raw( '[bignall_rs_store show="about"]', 'Store' ) ), array(), 'Store' ),
+				),
+				'Store heading'
+			),
+			B::section(
+				'wtb-layout wtb-verdict',
+				array( B::el( 'div', 'wtb-verdict__review', array( B::raw( '[bignall_rs_store show="review"]', 'Review' ) ), array(), 'Review' ) ),
+				'Review'
+			),
+			B::section(
+				'wtb-layout wtb-cards',
+				array(
+					B::textEl( 'h2', 'wtb-cards__title', __( 'Picks from this store', 'bignall-recommendation-shelf-templates' ), 'Heading' ),
+					self::cards( 'h3' ),
 				),
 				'Items'
 			),
@@ -117,6 +153,10 @@ final class Grid extends Layout {
 
 	public function blockArchive(): string {
 		return \BignallRSTemplates\BlockTheme\Grid::archive();
+	}
+
+	public function blockStore(): string {
+		return \BignallRSTemplates\BlockTheme\Grid::store();
 	}
 
 	protected function ownStyles(): array {
@@ -167,6 +207,37 @@ CSS,
 			'.wtb-card__title-link' => "color: inherit;\ntext-decoration: none;\n&:hover, &:focus-visible { text-decoration: underline; text-underline-offset: 0.15em; }",
 			'.wtb-card__text'      => "margin: 0;\nfont-size: 1rem;\nline-height: 1.55;",
 			'.wtb-card__buy'       => "margin-block-start: auto;\npadding-block-start: 0.25rem;",
+
+			/* Store page */
+			'.wtb-hero__back'      => 'margin-block-end: var(--wtbt-space-s);',
+			'.wtb-hero__store'     => <<<'CSS'
+&:empty { display: none; }
+max-inline-size: 46rem;
+margin-block-start: var(--wtbt-space-l);
+& .wtb-about { margin: 0; }
+& .wtb-about__logo { box-sizing: border-box; max-block-size: 5rem; padding: 0.75rem 1.1rem; margin: 0 0 var(--wtbt-space-m); border-radius: var(--wtbt-radius); background-color: var(--wtbt-surface); }
+& .wtb-about__description { font-size: clamp(1.1rem, 1rem + 0.4vw, 1.25rem); line-height: 1.6; }
+& .wtb-about__description > * { margin-block: 0; }
+& .wtb-about__description > * + * { margin-block-start: 0.75em; }
+& .wtb-about__description a { color: var(--wtbt-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+& .wtb-about__visit { margin: var(--wtbt-space-m) 0 0; }
+&& .wtb-about__link { padding: 0.75rem 1.25rem; border-radius: var(--wtbt-radius); background-color: var(--wtbt-accent); color: var(--wtbt-ink); font-weight: 600; font-size: 1rem; line-height: 1.2; text-decoration: none; transition: transform 0.2s ease, background-color 0.2s ease; }
+&& .wtb-about__link:hover, && .wtb-about__link:focus-visible { background-color: var(--wtbt-accent-hover); color: var(--wtbt-ink); text-decoration: none; transform: translateY(-2px); }
+&& .wtb-about__link:focus-visible { outline: 3px solid var(--wtbt-primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { && .wtb-about__link:hover { transform: none; } }
+CSS,
+			'.wtb-verdict'         => "&:not(:has(.wtb-about)) { display: none; }\nbackground-color: var(--wtbt-surface);\npadding-block-end: 0;",
+			'.wtb-verdict__review' => <<<'CSS'
+max-inline-size: 46rem;
+font-size: 1.0625rem;
+line-height: 1.7;
+& .wtb-about, & .wtb-about__review { margin: 0; }
+& .wtb-about__heading { font-family: var(--wtbt-heading-font); font-weight: 600; font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); line-height: 1.2; color: var(--wtbt-primary); margin: 0 0 1rem; }
+& .wtb-about__text > * { margin-block: 0; }
+& .wtb-about__text > * + * { margin-block-start: 1.1rem; }
+& a { color: var(--wtbt-primary); text-decoration: underline; text-underline-offset: 0.2em; }
+CSS,
+			'.wtb-cards__title'    => $display . "\nfont-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);\nline-height: 1.2;\nmargin-block-end: var(--wtbt-space-l);",
 
 			/* Item page */
 			'.wtb-single'          => 'background-color: var(--wtbt-surface);',

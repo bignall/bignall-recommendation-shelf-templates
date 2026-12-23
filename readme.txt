@@ -4,15 +4,15 @@ Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: bignall-recommendation-shelf
-Stable tag: 1.2.1
+Stable tag: 1.3.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Ready-made templates for Recommendation Shelf: an item page and a list page in two layouts, for Etch or any block theme.
+Ready-made templates for Recommendation Shelf: item, list and store pages in two layouts, for Etch or any block theme.
 
 == Description ==
 
-Adds Recommendation Shelf → Templates. Pick a layout, press Install templates, and your site gets an item page (single-bignall_rs_item) and a list page (archive-bignall_rs_item, also used for item categories). With Etch active they're built for Etch; otherwise they're Site Editor templates for your block theme (Twenty Twenty-Five, Twenty Twenty-Four, Twenty Twenty-Three and others).
+Adds Recommendation Shelf → Templates. Pick a layout, press Install templates, and your site gets an item page (single-bignall_rs_item), a list page (archive-bignall_rs_item, also used for item categories) and store pages (taxonomy-bignall_rs_store: a store's description, link, review and the items it has). Store pages need Recommendation Shelf 0.17.0 or newer. With Etch active they're built for Etch; otherwise they're Site Editor templates for your block theme (Twenty Twenty-Five, Twenty Twenty-Four, Twenty Twenty-Three and others).
 
 * Grid: light and airy. Items as cards in a grid with category links; the item page puts the photo on a soft panel beside the title.
 * Rows: bold and editorial. A heading band in a strong colour, then one item per row; the item page opens with a large photo and title on the same band.
@@ -33,7 +33,7 @@ Styles are added to Etch as ordinary classes starting with wtb-, so you can chan
 
 The templates use Recommendation Shelf's shortcodes for the introduction, disclosure, back link and category links. The list page title, introduction and disclosure are set in Recommendation Shelf → General Settings → List page.
 
-Installing replaces templates your site already has for the active theme. The first version of each is kept: "Put back" restores it (with Etch, once both templates are put back, any wtb- styles that existed before are restored too).
+Installing replaces templates your site already has for the active theme, so when some are already there only the missing ones are ticked. With Etch, installing one template leaves the styles it shares with your other templates as they are. The first version of each is kept: "Put back" restores it (with Etch, once every template is put back, any wtb- styles that existed before are restored too).
 
 Once the templates are installed, Recommendation Shelf Templates can be deactivated and deleted: the templates, and their styles in Etch or in Additional CSS, stay on the site. Recommendation Shelf itself must stay active. Add the add-on again to install another layout or to put templates back; its undo history is kept.
 
@@ -55,7 +55,7 @@ It works with Etch, or with any block theme, such as Twenty Twenty-Five. Classic
 
 = What happens to the templates I already have? =
 
-Installing replaces the item and list templates your site has for the active theme. The first version of each is kept, and "Put back" on the Templates page restores it.
+Installing replaces the templates you tick, if your site has them for the active theme. The first version of each is kept, and "Put back" on the Templates page restores it.
 
 = Can I delete the plugin after installing the templates? =
 
@@ -73,9 +73,14 @@ No. Every layout works without registering. Registration is optional, for priori
 
 The Templates page has an optional registration form. Only if you submit it, your name, email address, site address, the plugin's version, the WordPress version and your site's language are sent to RB Creative Solutions (rbcreativesolutions.net), to send you occasional emails about plugin updates and, if you tick the box, tips and news. You confirm by email first, and every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
 
-Requires Recommendation Shelf 0.15.0 or newer, and either Etch or a block theme.
+Requires Recommendation Shelf 0.15.0 or newer (0.17.0 for store pages), and either Etch or a block theme.
 
 == Changelog ==
+
+= 1.3.0 =
+* New store page template in both layouts, for Etch and block themes: the store's logo, description, link and review, then the items it has. Needs Recommendation Shelf 0.17.0.
+* When your site already has some of the templates, only the missing ones are ticked, so you don't replace your own by accident.
+* With Etch, installing one template no longer resets the styles it shares with your other templates.
 
 = 1.2.1 =
 * Fixed: when Recommendation Shelf was too old, sites that show debug messages printed a notice on every page, which could stop redirects such as cloaked links from working.

@@ -90,6 +90,44 @@
 	color: var(--wtbt-base);
 }
 
+/* Store pages */
+.wtbt .wtbt-head__title--store { margin-block-start: 0.5rem; font-size: clamp(2rem, 1.25rem + 3vw, 3.75rem); line-height: 1.05; }
+.wtbt-head__store { max-inline-size: 42rem; margin-block-start: var(--wtbt-space-m) !important; margin-inline: 0 !important; }
+.wtbt-head__store:empty { display: none; }
+.wtbt .wtb-about {
+	--wtb-accent: var(--wtbt-contrast);
+	--wtb-accent-ink: var(--wtbt-base);
+	--wtb-radius: 0.5rem;
+	margin: 0;
+}
+.wtbt .wtbt-band .wtb-about {
+	--wtb-accent: var(--wtbt-base);
+	--wtb-accent-ink: var(--wtbt-contrast);
+}
+.wtbt .wtb-about__logo {
+	box-sizing: border-box;
+	margin: 0 0 var(--wtbt-space-m);
+	padding: 0.75rem 1.1rem;
+	border-radius: var(--wtbt-radius);
+	background: #fff;
+}
+.wtbt .wtb-about__description { font-size: 1.125em; line-height: 1.6; }
+.wtbt .wtb-about__description > *,
+.wtbt .wtb-about__text > * { margin-block: 0; }
+.wtbt .wtb-about__description > * + *,
+.wtbt .wtb-about__text > * + * { margin-block-start: 0.75em; }
+.wtbt .wtb-about__visit { margin: var(--wtbt-space-m) 0 0; }
+.wtbt-review { margin-block-start: var(--wtbt-space-xl) !important; }
+.wtbt-review:not(:has(.wtb-about)) { display: none; }
+.wtbt .wtbt-review .wtb-about__review { margin: 0; max-inline-size: 46rem; line-height: 1.7; }
+.wtbt-review .wtb-about__heading { margin: 0 0 var(--wtbt-space-s); }
+.wtbt-picks-title { margin-block-start: var(--wtbt-space-xl) !important; }
+.wtbt-review .wtb-about__heading,
+.wtbt-picks-title { font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem); line-height: 1.2; }
+.wtbt .wtbt-store-list { margin-block-start: var(--wtbt-space-m) !important; }
+.wtbt-rows .wtbt-store-list { margin-block-start: var(--wtbt-space-l) !important; }
+.wtbt .wtbt-store-list .wtbt-row__title { font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); line-height: 1.2; }
+
 /* Notes below the item */
 .wtbt-notes { margin-block-start: var(--wtbt-space-xl) !important; }
 .wtbt-notes .wp-block-post-content > :first-child { margin-block-start: 0; }

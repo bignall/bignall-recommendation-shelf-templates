@@ -3,7 +3,8 @@
  * Puts a layout's templates into the site: Etch blocks and Etch styles when Etch is active,
  * otherwise core blocks for the active block theme.
  *
- * Templates are saved as the theme's own single-bignall_rs_item / archive-bignall_rs_item templates, which is
+ * Templates are saved as the theme's own single-bignall_rs_item, archive-bignall_rs_item and
+ * taxonomy-bignall_rs_store templates, which is
  * where both Etch and the Site Editor keep the templates they edit. A template the site already has is backed up first
  * (and WordPress keeps a revision), so it can be put back.
  *
@@ -26,16 +27,25 @@ final class Installer {
 	public const TEMPLATES = array(
 		'single-bignall_rs_item'  => 'single',
 		'archive-bignall_rs_item' => 'archive',
+		self::STORE               => 'store',
 	);
 
+	/** A store's page. Only in versions of Recommendation Shelf that have store pages. */
+	public const STORE = 'taxonomy-bignall_rs_store';
+
+	/** @return list<string> Template slugs this site can use. */
+	public static function available(): array {
+		return array_values( array_filter( array_keys( self::TEMPLATES ), static fn ( string $slug ): bool => self::STORE !== $slug || taxonomy_exists( 'bignall_rs_store' ) ) );
+	}
+
 	/**
-	 * Install one or both templates from a layout.
+	 * Install templates from a layout.
 	 *
 	 * @param list<string> $slugs Template slugs (keys of TEMPLATES).
 	 * @return list<string> Slugs installed.
 	 */
 	public static function install( Layout $layout, array $slugs ): array {
-		$slugs = array_values( array_intersect( $slugs, array_keys( self::TEMPLATES ) ) );
+		$slugs = array_values( array_intersect( $slugs, self::available() ) );
 		if ( ! $slugs ) {
 			return array();
 		}
@@ -47,7 +57,16 @@ final class Installer {
 			foreach ( $slugs as $slug ) {
 				$trees[ $slug ] = self::page( $layout->{self::TEMPLATES[ $slug ]}() );
 			}
-			$styles = Etch::upsertStyles( $layout->styles() );
+			// Only the styles these templates use, and leaving alone any that the site's other templates
+			// share, so adding one template doesn't undo changes made to the rest.
+			$used   = self::selectors( $trees );
+			$others = array();
+			foreach ( array_diff( self::available(), $slugs ) as $slug ) {
+				if ( self::find( $slug ) ) {
+					$others[] = $layout->{self::TEMPLATES[ $slug ]}();
+				}
+			}
+			$styles = Etch::upsertStyles( array_intersect_key( $layout->styles(), array_flip( $used ) ), self::selectors( $others ) );
 			// Keep the first CSS seen for each selector: undo goes back to before the add-on.
 			$backups['styles'] += $styles['previous'];
 			foreach ( $trees as $slug => $tree ) {
@@ -57,7 +76,7 @@ final class Installer {
 			// Block theme: core blocks, styled by CSS saved in the theme's Additional CSS (so the
 			// templates keep their look if this add-on is removed).
 			foreach ( $slugs as $slug ) {
-				$contents[ $slug ] = 'single' === self::TEMPLATES[ $slug ] ? $layout->blockSingle() : $layout->blockArchive();
+				$contents[ $slug ] = $layout->{'block' . ucfirst( self::TEMPLATES[ $slug ] )}();
 			}
 			Css::install();
 		}
@@ -79,9 +98,23 @@ final class Installer {
 	}
 
 	/**
+	 * @param array<array<Node>> $trees
+	 * @return list<string> Style selectors used in any of them.
+	 */
+	private static function selectors( array $trees ): array {
+		$out = array();
+		foreach ( $trees as $tree ) {
+			foreach ( $tree as $node ) {
+				$out = array_merge( $out, $node->selectors() );
+			}
+		}
+		return array_values( array_unique( $out ) );
+	}
+
+	/**
 	 * Put back what a template held before the add-on first replaced it. Once no template is
 	 * left to put back, the styles the add-on changed are put back too (not before: the other
-	 * template may still use them). Returns false when there's nothing to restore.
+	 * templates may still use them). Returns false when there's nothing to restore.
 	 */
 	public static function restore( string $slug ): bool {
 		$backups = self::backups();
@@ -101,7 +134,7 @@ final class Installer {
 		unset( $backups['templates'][ $key ] );
 		$theme_left = array_filter( array_keys( $backups['templates'] ), static fn ( $k ): bool => str_starts_with( (string) $k, get_stylesheet() . '//' ) );
 		if ( ! $theme_left && ! Etch::active() && wp_is_block_theme() ) {
-			// Neither template is ours any more in this theme: take our CSS out of Additional CSS.
+			// No template is ours any more in this theme: take our CSS out of Additional CSS.
 			Css::remove();
 		}
 		if ( ! $backups['templates'] ) {
@@ -208,6 +241,7 @@ final class Installer {
 		$titles = array(
 			'single-bignall_rs_item'  => __( 'Recommendation Shelf item', 'bignall-recommendation-shelf-templates' ),
 			'archive-bignall_rs_item' => __( 'Recommendation Shelf list', 'bignall-recommendation-shelf-templates' ),
+			self::STORE               => __( 'Recommendation Shelf store', 'bignall-recommendation-shelf-templates' ),
 		);
 		if ( $existing ) {
 			$result = wp_update_post(

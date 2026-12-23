@@ -73,11 +73,12 @@ final class Etch {
 	/**
 	 * Add or update styles by selector and save them all.
 	 *
-	 * @param array<string, string> $css Selector => CSS.
+	 * @param array<string, string> $css  Selector => CSS.
+	 * @param list<string>          $keep Selectors to leave as they are when Etch already has them.
 	 * @return array{ids: array<string, string>, previous: array<string, string>} Selector => style
 	 *         id for every selector, and the CSS that was replaced (for undo).
 	 */
-	public static function upsertStyles( array $css ): array {
+	public static function upsertStyles( array $css, array $keep = array() ): array {
 		$styles   = self::styles();
 		$ids      = array();
 		$previous = array();
@@ -89,6 +90,10 @@ final class Etch {
 					$found = (string) $id;
 					break;
 				}
+			}
+			if ( null !== $found && in_array( $selector, $keep, true ) ) {
+				$ids[ $selector ] = $found;
+				continue;
 			}
 			if ( null !== $found ) {
 				$previous[ $selector ]   = (string) ( $styles[ $found ]['css'] ?? '' );

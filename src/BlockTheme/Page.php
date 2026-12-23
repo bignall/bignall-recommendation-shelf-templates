@@ -77,6 +77,22 @@ HTML
 			. self::group( 'wtbt-head__categories', self::shortcode( '[bignall_rs_categories]' ) );
 	}
 
+	/** A store page's heading: back link, title, disclosure, then its logo, description and link. */
+	public static function storeHeading(): string {
+		return self::group( 'wtbt-back', self::shortcode( '[bignall_rs_back]' ) ) . "\n\n"
+			. '<!-- wp:query-title {"type":"archive","showPrefix":false,"className":"wtbt-head__title wtbt-head__title--store"} /-->' . "\n\n"
+			. self::group( 'wtbt-head__disclosure', self::shortcode( '[bignall_rs_disclosure]' ) ) . "\n\n"
+			. self::group( 'wtbt-head__store', self::shortcode( '[bignall_rs_store show="about"]' ) );
+	}
+
+	/** A store page's review and the heading above its items. */
+	public static function storeReview(): string {
+		return self::group( 'wtbt-review', self::shortcode( '[bignall_rs_store show="review"]' ), 'wide' ) . "\n\n"
+			. '<!-- wp:heading {"align":"wide","className":"wtbt-picks-title"} -->' . "\n"
+			. '<h2 class="wp-block-heading alignwide wtbt-picks-title">' . esc_html__( 'Picks from this store', 'bignall-recommendation-shelf-templates' ) . "</h2>\n"
+			. '<!-- /wp:heading -->';
+	}
+
 	/** The Query Loop for the list page, inheriting the page's query. */
 	public static function query( string $class, string $template_layout, string $item ): string {
 		return '<!-- wp:query {"queryId":1,"query":{"perPage":24,"pages":0,"offset":0,"postType":"bignall_rs_item","order":"desc","orderBy":"date","inherit":true},"align":"wide","className":"' . $class . '"} -->' . "\n"

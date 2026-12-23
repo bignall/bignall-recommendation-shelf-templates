@@ -33,7 +33,7 @@ final class LayoutsTest extends TestCase {
 	#[DataProvider( 'layouts' )]
 	public function testEveryClassHasAStyle( Layout $layout ): void {
 		$styles = $layout->styles();
-		foreach ( array_merge( $layout->single(), $layout->archive() ) as $node ) {
+		foreach ( array_merge( $layout->single(), $layout->archive(), $layout->store() ) as $node ) {
 			foreach ( $node->selectors() as $selector ) {
 				if ( str_starts_with( $selector, 'etch-' ) ) {
 					continue;
@@ -52,7 +52,7 @@ final class LayoutsTest extends TestCase {
 
 	#[DataProvider( 'layouts' )]
 	public function testNothingSiteSpecific( Layout $layout ): void {
-		$all = Node::serializeAll( array_merge( $layout->single(), $layout->archive() ) ) . implode( "\n", $layout->styles() );
+		$all = Node::serializeAll( array_merge( $layout->single(), $layout->archive(), $layout->store() ) ) . implode( "\n", $layout->styles() );
 		foreach ( array( '/where-to-buy/', '/affiliate-disclosure/', 'Rosina', 'Amazon', 'opsz', 'Fraunces', 'var(--base', '#6A2C5E', 'Recommendations', 'etch/component' ) as $needle ) {
 			$this->assertStringNotContainsStringIgnoringCase( $needle, $all, $layout->id() . ' contains ' . $needle );
 		}
@@ -67,6 +67,16 @@ final class LayoutsTest extends TestCase {
 		$this->assertStringContainsString( '[bignall_rs_disclosure]', $archive );
 		$this->assertStringContainsString( 'id=\u0022{item.id}\u0022', $archive );
 		$this->assertStringContainsString( '"loopId":"etch_main_query"', $archive );
+	}
+
+	#[DataProvider( 'layouts' )]
+	public function testStorePageShowsBothPartsAndItsItems( Layout $layout ): void {
+		$store = Node::serializeAll( $layout->store() );
+		$this->assertStringContainsString( '{archive.title}', $store );
+		$this->assertStringContainsString( '[bignall_rs_disclosure]', $store );
+		$this->assertStringContainsString( 'show=\u0022about\u0022', $store );
+		$this->assertStringContainsString( 'show=\u0022review\u0022', $store );
+		$this->assertStringContainsString( '"loopId":"etch_main_query"', $store );
 	}
 
 	#[DataProvider( 'layouts' )]

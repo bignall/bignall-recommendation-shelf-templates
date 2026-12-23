@@ -12,17 +12,28 @@ namespace BignallRSTemplates\BlockTheme;
 
 final class Rows {
 
-	public static function archive(): string {
-		$row = '<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"1","scale":"contain","className":"wtbt-row__photo"} /-->' . "\n\n"
+	/** One item, with its title at a heading level. */
+	private static function item( int $level ): string {
+		return '<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"1","scale":"contain","className":"wtbt-row__photo"} /-->' . "\n\n"
 			. Page::group(
 				'wtbt-row__body',
-				'<!-- wp:post-title {"level":2,"isLink":true,"className":"wtbt-row__title"} /-->' . "\n\n"
+				'<!-- wp:post-title {"level":' . $level . ',"isLink":true,"className":"wtbt-row__title"} /-->' . "\n\n"
 				. '<!-- wp:post-excerpt {"excerptLength":40,"className":"wtbt-row__text"} /-->' . "\n\n"
 				. Page::buttons( 'wtbt-row__buy', true, false )
 			);
+	}
 
+	public static function archive(): string {
 		$main = Page::group( 'wtbt-head wtbt-band', Page::listHeading(), 'full', 'wide' ) . "\n\n"
-			. Page::query( 'wtbt-rows-list', '{"className":"wtbt-rows"}', $row );
+			. Page::query( 'wtbt-rows-list', '{"className":"wtbt-rows"}', self::item( 2 ) );
+
+		return Page::wrap( 'wtbt-rows', $main );
+	}
+
+	public static function store(): string {
+		$main = Page::group( 'wtbt-head wtbt-band', Page::storeHeading(), 'full', 'wide' ) . "\n\n"
+			. Page::storeReview() . "\n\n"
+			. Page::query( 'wtbt-rows-list wtbt-store-list', '{"className":"wtbt-rows"}', self::item( 3 ) );
 
 		return Page::wrap( 'wtbt-rows', $main );
 	}

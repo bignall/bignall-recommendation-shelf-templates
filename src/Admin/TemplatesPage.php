@@ -51,7 +51,12 @@ final class TemplatesPage {
 		$names = array(
 			'single-bignall_rs_item'  => __( 'Item page', 'bignall-recommendation-shelf-templates' ),
 			'archive-bignall_rs_item' => __( 'List page (and category pages)', 'bignall-recommendation-shelf-templates' ),
+			Installer::STORE          => __( 'Store pages', 'bignall-recommendation-shelf-templates' ),
 		);
+		$names    = array_intersect_key( $names, array_flip( Installer::available() ) );
+		$existing = array_filter( array_map( array( Installer::class, 'find' ), array_combine( array_keys( $names ), array_keys( $names ) ) ) );
+		// With some templates in place, tick only the missing ones, so nobody replaces their own by accident.
+		$fresh    = count( $existing ) === count( $names ) || ! $existing;
 		?>
 		<div class="wrap">
 			<h1><?php esc_html_e( 'Recommendation Shelf: Templates', 'bignall-recommendation-shelf-templates' ); ?></h1>
@@ -89,13 +94,12 @@ final class TemplatesPage {
 				<table class="widefat striped" style="max-width:48rem">
 					<tbody>
 					<?php foreach ( $names as $slug => $name ) : ?>
-						<?php $existing = Installer::find( $slug ); ?>
 						<tr>
-							<td><label><input type="checkbox" name="templates[]" value="<?php echo esc_attr( $slug ); ?>" checked /> <strong><?php echo esc_html( $name ); ?></strong></label></td>
+							<td><label><input type="checkbox" name="templates[]" value="<?php echo esc_attr( $slug ); ?>" <?php checked( $fresh || ! isset( $existing[ $slug ] ) ); ?> /> <strong><?php echo esc_html( $name ); ?></strong></label></td>
 							<td>
 								<?php
 								echo esc_html(
-									$existing
+									isset( $existing[ $slug ] )
 										? __( 'Your site has this template. Installing replaces it; you can put it back.', 'bignall-recommendation-shelf-templates' )
 										: ( $etch
 											? __( 'Not set up yet.', 'bignall-recommendation-shelf-templates' )

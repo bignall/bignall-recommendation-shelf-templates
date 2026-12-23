@@ -21,6 +21,7 @@ final class BlockThemeTest extends TestCase {
 		foreach ( Registry::all() as $id => $layout ) {
 			$out[ $id . ' single' ]  = array( $layout->blockSingle() );
 			$out[ $id . ' archive' ] = array( $layout->blockArchive() );
+			$out[ $id . ' store' ]   = array( $layout->blockStore() );
 		}
 		return $out;
 	}
@@ -67,6 +68,7 @@ final class BlockThemeTest extends TestCase {
 	public function testQueryInheritsTheListPage(): void {
 		foreach ( Registry::all() as $layout ) {
 			$this->assertStringContainsString( '"inherit":true', $layout->blockArchive() );
+			$this->assertStringContainsString( '"inherit":true', $layout->blockStore() );
 		}
 	}
 }

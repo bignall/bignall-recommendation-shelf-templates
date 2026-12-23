@@ -12,14 +12,25 @@ namespace BignallRSTemplates\BlockTheme;
 
 final class Grid {
 
-	public static function archive(): string {
-		$card = '<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/5","scale":"contain","className":"wtbt-card__photo"} /-->' . "\n\n"
-			. '<!-- wp:post-title {"level":2,"isLink":true,"className":"wtbt-card__title"} /-->' . "\n\n"
+	/** One item, with its title at a heading level. */
+	private static function item( int $level ): string {
+		return '<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/5","scale":"contain","className":"wtbt-card__photo"} /-->' . "\n\n"
+			. '<!-- wp:post-title {"level":' . $level . ',"isLink":true,"className":"wtbt-card__title"} /-->' . "\n\n"
 			. '<!-- wp:post-excerpt {"excerptLength":24,"className":"wtbt-card__text"} /-->' . "\n\n"
 			. Page::buttons( 'wtbt-card__buy', false, false );
+	}
 
+	public static function archive(): string {
 		$main = Page::group( 'wtbt-head wtbt-grid-head', Page::listHeading(), 'full', 'wide' ) . "\n\n"
-			. Page::query( 'wtbt-grid-list', '{"className":"wtbt-cards","layout":{"type":"grid","columnCount":3}}', $card );
+			. Page::query( 'wtbt-grid-list', '{"className":"wtbt-cards","layout":{"type":"grid","columnCount":3}}', self::item( 2 ) );
+
+		return Page::wrap( 'wtbt-grid', $main );
+	}
+
+	public static function store(): string {
+		$main = Page::group( 'wtbt-head wtbt-grid-head', Page::storeHeading(), 'full', 'wide' ) . "\n\n"
+			. Page::storeReview() . "\n\n"
+			. Page::query( 'wtbt-grid-list wtbt-store-list', '{"className":"wtbt-cards","layout":{"type":"grid","columnCount":3}}', self::item( 3 ) );
 
 		return Page::wrap( 'wtbt-grid', $main );
 	}
