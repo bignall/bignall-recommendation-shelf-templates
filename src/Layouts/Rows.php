@@ -1,7 +1,7 @@
 <?php
 /**
  * Rows: a bold list page with a dark heading band and one item per row, photo on the left;
- * the item page opens with the photo and title on the brand colour, notes below.
+ * the item page opens with the photo and title on the brand colour, description below.
  * (First built for rosinabignall.com.)
  *
  * @package BignallRSTemplates
@@ -168,14 +168,14 @@ final class Rows extends Layout {
 						'div',
 						'wtb-notes__inner',
 						array(
-							B::textEl( 'p', 'wtb-notes__label', __( 'Notes', 'bignall-recommendation-shelf-templates' ), 'Label' ),
+							B::textEl( 'p', 'wtb-notes__label', __( 'Description', 'bignall-recommendation-shelf-templates' ), 'Label' ),
 							B::el( 'div', 'wtb-notes__content', array( B::content() ), array(), 'Content' ),
 						),
 						array(),
-						'Notes'
+						'Description'
 					),
 				),
-				'Notes'
+				'Description'
 			),
 		);
 	}

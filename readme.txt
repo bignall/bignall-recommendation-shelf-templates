@@ -81,6 +81,7 @@ Requires Recommendation Shelf 0.15.0 or newer (0.17.4 for store pages), and eith
 * New store page template in both layouts, for Etch and block themes: the store's logo, description, link and review, then the items it has. Needs Recommendation Shelf 0.17.4.
 * When your site already has some of the templates, only the missing ones are ticked, so you don't replace your own by accident.
 * With Etch, installing one template no longer resets the styles it shares with your other templates.
+* The Rows item page for Etch labels the item's text "Description" instead of "Notes".
 
 = 1.2.1 =
 * Fixed: when Recommendation Shelf was too old, sites that show debug messages printed a notice on every page, which could stop redirects such as cloaked links from working.
