@@ -12,7 +12,7 @@ Ready-made templates for Recommendation Shelf: item, list and store pages in two
 
 == Description ==
 
-Adds Recommendation Shelf → Templates. Pick a layout, press Install templates, and your site gets an item page (single-bignall_rs_item), a list page (archive-bignall_rs_item, also used for item categories) and store pages (taxonomy-bignall_rs_store: a store's description, link, review and the items it has). Store pages need Recommendation Shelf 0.17.2 or newer. With Etch active they're built for Etch; otherwise they're Site Editor templates for your block theme (Twenty Twenty-Five, Twenty Twenty-Four, Twenty Twenty-Three and others).
+Adds Recommendation Shelf → Templates. Pick a layout, press Install templates, and your site gets an item page (single-bignall_rs_item), a list page (archive-bignall_rs_item, also used for item categories) and store pages (taxonomy-bignall_rs_store: a store's description, link, review and the items it has). Store pages need Recommendation Shelf 0.17.3 or newer. With Etch active they're built for Etch; otherwise they're Site Editor templates for your block theme (Twenty Twenty-Five, Twenty Twenty-Four, Twenty Twenty-Three and others).
 
 * Grid: light and airy. Items as cards in a grid with category links; the item page puts the photo on a soft panel beside the title.
 * Rows: bold and editorial. A heading band in a strong colour, then one item per row; the item page opens with a large photo and title on the same band.
@@ -73,12 +73,12 @@ No. Every layout works without registering. Registration is optional, for priori
 
 The Templates page has an optional registration form. Only if you submit it, your name, email address, site address, the plugin's version, the WordPress version and your site's language are sent to RB Creative Solutions (rbcreativesolutions.net), to send you occasional emails about plugin updates and, if you tick the box, tips and news. You confirm by email first, and every email has an unsubscribe link. Privacy policy: https://rbcreativesolutions.net/privacy-policy/
 
-Requires Recommendation Shelf 0.15.0 or newer (0.17.2 for store pages), and either Etch or a block theme.
+Requires Recommendation Shelf 0.15.0 or newer (0.17.3 for store pages), and either Etch or a block theme.
 
 == Changelog ==
 
 = 1.3.0 =
-* New store page template in both layouts, for Etch and block themes: the store's logo, description, link and review, then the items it has. Needs Recommendation Shelf 0.17.2.
+* New store page template in both layouts, for Etch and block themes: the store's logo, description, link and review, then the items it has. Needs Recommendation Shelf 0.17.3.
 * When your site already has some of the templates, only the missing ones are ticked, so you don't replace your own by accident.
 * With Etch, installing one template no longer resets the styles it shares with your other templates.
 
