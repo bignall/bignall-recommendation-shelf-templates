@@ -89,7 +89,7 @@ HTML
 	public static function storeReview(): string {
 		return self::group( 'wtbt-review', self::shortcode( '[bignall_rs_store show="review"]' ), 'wide' ) . "\n\n"
 			. '<!-- wp:heading {"align":"wide","className":"wtbt-picks-title"} -->' . "\n"
-			. '<h2 class="wp-block-heading alignwide wtbt-picks-title">' . esc_html__( 'Picks from this store', 'bignall-recommendation-shelf-templates' ) . "</h2>\n"
+			. '<h2 class="wp-block-heading alignwide wtbt-picks-title">' . esc_html__( 'Recommendations from this store', 'bignall-recommendation-shelf-templates' ) . "</h2>\n"
 			. '<!-- /wp:heading -->';
 	}
 

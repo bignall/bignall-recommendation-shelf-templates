@@ -106,7 +106,7 @@ final class Grid extends Layout {
 			B::section(
 				'wtb-layout wtb-cards',
 				array(
-					B::textEl( 'h2', 'wtb-cards__title', __( 'Picks from this store', 'bignall-recommendation-shelf-templates' ), 'Heading' ),
+					B::textEl( 'h2', 'wtb-cards__title', __( 'Recommendations from this store', 'bignall-recommendation-shelf-templates' ), 'Heading' ),
 					self::cards( 'h3' ),
 				),
 				'Items'

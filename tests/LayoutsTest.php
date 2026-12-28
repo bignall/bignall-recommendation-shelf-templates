@@ -53,7 +53,7 @@ final class LayoutsTest extends TestCase {
 	#[DataProvider( 'layouts' )]
 	public function testNothingSiteSpecific( Layout $layout ): void {
 		$all = Node::serializeAll( array_merge( $layout->single(), $layout->archive(), $layout->store() ) ) . implode( "\n", $layout->styles() );
-		foreach ( array( '/where-to-buy/', '/affiliate-disclosure/', 'Rosina', 'Amazon', 'opsz', 'Fraunces', 'var(--base', '#6A2C5E', 'Recommendations', 'etch/component' ) as $needle ) {
+		foreach ( array( '/where-to-buy/', '/affiliate-disclosure/', 'Rosina', 'Amazon', 'opsz', 'Fraunces', 'var(--base', '#6A2C5E', '/recommendations/', 'etch/component' ) as $needle ) {
 			$this->assertStringNotContainsStringIgnoringCase( $needle, $all, $layout->id() . ' contains ' . $needle );
 		}
 	}

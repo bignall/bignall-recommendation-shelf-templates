@@ -4,7 +4,7 @@ Requires at least: 6.7
 Tested up to: 7.2
 Requires PHP: 8.1
 Requires Plugins: bignall-recommendation-shelf
-Stable tag: 1.3.0
+Stable tag: 1.3.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -76,6 +76,9 @@ The Templates page has an optional registration form. Only if you submit it, you
 Requires Recommendation Shelf 0.15.0 or newer (0.17.4 for store pages), and either Etch or a block theme.
 
 == Changelog ==
+
+= 1.3.1 =
+* The heading above the items on store pages is now "Recommendations from this store" instead of "Picks from this store". Store pages you've already installed keep their wording until you install them again.
 
 = 1.3.0 =
 * New store page template in both layouts, for Etch and block themes: the store's logo, description, link and review, then the items it has. Needs Recommendation Shelf 0.17.4.

@@ -124,7 +124,7 @@ final class Rows extends Layout {
 			B::section(
 				'wtb-layout wtb-rows-list',
 				array(
-					B::textEl( 'h2', 'wtb-rows-list__title', __( 'Picks from this store', 'bignall-recommendation-shelf-templates' ), 'Heading' ),
+					B::textEl( 'h2', 'wtb-rows-list__title', __( 'Recommendations from this store', 'bignall-recommendation-shelf-templates' ), 'Heading' ),
 					self::rows( 'h3' ),
 				),
 				'Items'
